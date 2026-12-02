@@ -34,7 +34,7 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 - **Your account stays on the phone:** you enter your Tapo email and password once; TapoCtrl keeps only the hashes the devices check, encrypted with a key in the phone's secure hardware. The email is never stored, and the password only if you turn on "Keep the password for older firmware" (see [What is stored](#what-is-stored-and-why))
 - **App lock** with its own PIN and optional fingerprint unlock, and **Hide in screenshots** / **Hide in recent apps** (all off until you turn them on)
 - **In English, Dutch, French or German:** TapoCtrl follows your phone's language. With the phone set to Dutch it is in Dutch (written for Flanders, informal "je"), set to French it is in French (formal "vous", as Android itself), set to German it is in German (informal "du"); otherwise English. You can also pick one of these for TapoCtrl alone under Android's Settings > Apps > TapoCtrl > Language. Model names, units and technical terms stay as they are
-- **Ctrl / Pulse look**, shared by every Ctrl app: dark and light, high contrast, one violet accent, Instrument Sans and JetBrains Mono
+- **Ctrl / Pulse look**, shared by every Ctrl app: dark and light, high contrast, one accent colour per app (or your wallpaper's), your phone's own font and JetBrains Mono
 
 ## What works, and what doesn't yet
 
@@ -222,4 +222,4 @@ Native Android apps for self-hosted services and everyday tools, all with the sa
 
 TapoCtrl is licensed under the [GNU General Public License v3.0](LICENSE). © VKNXWorks
 
-Fonts, bundled in the app (nothing is downloaded): [Instrument Sans](https://github.com/Instrument/instrument-sans) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), both under the SIL Open Font License 1.1 ([FONT-LICENSE-InstrumentSans.txt](FONT-LICENSE-InstrumentSans.txt), [FONT-LICENSE-JetBrainsMono.txt](FONT-LICENSE-JetBrainsMono.txt)).
+Font, bundled in the app (nothing is downloaded): [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), under the SIL Open Font License 1.1 ([FONT-LICENSE-JetBrainsMono.txt](FONT-LICENSE-JetBrainsMono.txt)). Everything else uses your phone's own font.
