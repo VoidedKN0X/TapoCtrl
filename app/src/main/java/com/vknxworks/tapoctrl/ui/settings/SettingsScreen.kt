@@ -1,5 +1,6 @@
 package com.vknxworks.tapoctrl.ui.settings
 
+import com.vknxworks.tapoctrl.ui.theme.PulseAccent
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -139,6 +140,14 @@ private fun PrivacyAndSecurityGroup(settings: AppSettings) {
     val c = context.container
     val bioAvailable = remember { AppLock.biometricAvailable(context) }
     val lockOn = c.vault.enabled
+    Group(androidx.compose.ui.res.stringResource(R.string.pulse_appearance)) {
+        GroupSwitch(
+            androidx.compose.ui.res.stringResource(R.string.pulse_wallpaper),
+            androidx.compose.ui.res.stringResource(R.string.pulse_wallpaper_subtitle),
+            checked = PulseAccent.enabled,
+            onChange = { PulseAccent.set(it) },
+        )
+    }
     Group(stringResource(R.string.group_privacy), footer = stringResource(R.string.app_lock_footer)) {
         GroupSwitch(
             stringResource(R.string.app_lock),

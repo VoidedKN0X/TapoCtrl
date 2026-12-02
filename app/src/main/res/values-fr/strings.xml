@@ -407,4 +407,7 @@
     <string name="scan_start">Analyser</string>
     <string name="scan_progress">%1$d adresses interrogées sur %2$d</string>
     <string name="scan_stop">Arrêter</string>
+    <string name="pulse_appearance">Apparence</string>
+    <string name="pulse_wallpaper">Couleur du fond d\'écran</string>
+    <string name="pulse_wallpaper_subtitle">Utiliser la couleur de votre fond d\'écran comme couleur d\'accent au lieu de celle de l\'app</string>
 </resources>

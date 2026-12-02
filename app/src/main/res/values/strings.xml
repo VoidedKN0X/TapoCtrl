@@ -334,4 +334,7 @@
     <string name="scan_start">Scan</string>
     <string name="scan_progress">%1$d of %2$d addresses asked</string>
     <string name="scan_stop">Stop</string>
+    <string name="pulse_appearance">Appearance</string>
+    <string name="pulse_wallpaper">Colour from wallpaper</string>
+    <string name="pulse_wallpaper_subtitle">Use your wallpaper\'s colour as the accent instead of this app\'s own</string>
 </resources>

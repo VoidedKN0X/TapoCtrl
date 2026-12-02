@@ -373,4 +373,7 @@
     <string name="scan_start">Scannen</string>
     <string name="scan_progress">%1$d van %2$d adressen gevraagd</string>
     <string name="scan_stop">Stoppen</string>
+    <string name="pulse_appearance">Weergave</string>
+    <string name="pulse_wallpaper">Kleur uit je achtergrond</string>
+    <string name="pulse_wallpaper_subtitle">Gebruik de kleur van je achtergrond als accentkleur in plaats van die van de app</string>
 </resources>
