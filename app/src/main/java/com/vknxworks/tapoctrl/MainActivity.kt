@@ -1,5 +1,7 @@
 package com.vknxworks.tapoctrl
 
+import com.vknxworks.tapoctrl.ui.theme.PulseStatusBarHost
+import com.vknxworks.tapoctrl.ui.theme.LocalCtrlColors
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -51,7 +53,9 @@ fun CtrlWindow(activity: ComponentActivity, content: @Composable () -> Unit) {
         activity.setRecentsScreenshotEnabled(!blankRecents)
     }
     TapoCtrlTheme(dark) {
-        AppLockGate { content() }
+        PulseStatusBarHost(LocalCtrlColors.current.isDark) {
+            AppLockGate { content() }
+        }
     }
 }
 

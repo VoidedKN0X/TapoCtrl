@@ -1,5 +1,6 @@
 package com.vknxworks.tapoctrl.ui.devices
 
+import com.vknxworks.tapoctrl.ui.theme.PulseRingHero
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -191,6 +192,18 @@ fun HomeScreen() {
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
+                    if (!arranging) {
+                        item(span = { GridItemSpan(maxLineSpan) }, key = "hero") {
+                            // Pulse: how many devices are on as one glowing ring, lit for their share of all devices.
+                            val on = devices.count { states[it.id]?.info?.on == true }
+                            PulseRingHero(
+                                value = on.toString(),
+                                label = stringResource(R.string.hero_devices_on),
+                                fraction = if (devices.isNotEmpty()) on.toFloat() / devices.size else 0f,
+                                line = stringResource(R.string.hero_devices_of, devices.size),
+                            )
+                        }
+                    }
                     if (!accountSaved) {
                         item(span = { GridItemSpan(maxLineSpan) }) { AccountPrompt(Modifier) { nav.navigate(AccountRoute) } }
                     }
