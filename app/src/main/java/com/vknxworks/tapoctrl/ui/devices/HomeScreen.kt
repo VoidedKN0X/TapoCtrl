@@ -1,4 +1,6 @@
 package com.vknxworks.tapoctrl.ui.devices
+import com.vknxworks.tapoctrl.ui.theme.EggKind
+import com.vknxworks.tapoctrl.ui.theme.rememberEgg
 
 import com.vknxworks.tapoctrl.ui.theme.PulseRingHero
 import androidx.compose.foundation.layout.Arrangement
@@ -108,8 +110,16 @@ fun HomeScreen() {
         onPauseOrDispose { job.cancel() }
     }
 
+    // Easter egg: flick the same device five times within four seconds and it's a disco.
+    val discoEgg = rememberEgg()
+    val disco = stringResource(R.string.egg_disco)
+    val flicks = remember { mutableMapOf<String, MutableList<Long>>() }
+
     fun toggle(d: SavedDevice, s: DeviceState?) {
         val on = s?.info?.on ?: return
+        val now = android.os.SystemClock.elapsedRealtime()
+        val recent = flicks.getOrPut(d.id) { mutableListOf() }.apply { add(now); removeAll { now - it > 4000 } }
+        if (recent.size >= 5) { recent.clear(); discoEgg.fire(disco, EggKind.Disco) }
         scope.launch {
             c.devices.setOn(d.id, !on)?.let { toast(context, errorMessage(context, it)) }
         }

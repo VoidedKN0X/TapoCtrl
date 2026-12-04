@@ -380,4 +380,6 @@
     <string name="island_reduce_transparency_subtitle">Effen panelen in plaats van glas, niets wazig</string>
     <string name="hero_devices_on">Apparaten aan</string>
     <string name="hero_devices_of">van %1$d apparaten</string>
+    <!-- Easter eggs -->
+    <string name="egg_disco">🪩 Discomodus!</string>
 </resources>

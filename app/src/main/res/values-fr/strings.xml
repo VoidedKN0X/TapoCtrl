@@ -414,4 +414,6 @@
     <string name="island_reduce_transparency_subtitle">Des panneaux pleins au lieu du verre, sans flou</string>
     <string name="hero_devices_on">Appareils allumés</string>
     <string name="hero_devices_of">sur %1$d appareils</string>
+    <!-- Easter eggs -->
+    <string name="egg_disco">🪩 Mode disco !</string>
 </resources>
