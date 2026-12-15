@@ -4,7 +4,15 @@ What changed in each TapoCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
-## Unreleased
+## v0.14.1 (2026-12-15)
+
+Checked on a phone with a debug build before this release was published: Back, landscape, large text, Dutch and scrolling the empty screen. The settings switch change is checked in code only.
+
+### Fixed
+- **Back tapped twice quickly** on a screen could also close the screen under it and leave an empty screen. Back is now ignored while a screen is still closing, and never closes the first screen.
+- **Landscape:** screens keep clear of the navigation buttons and the camera cutout at the side of the screen; the background still runs edge to edge.
+- **Empty and error messages** scroll when large text or landscape doesn't fit them on screen, so their button is always reachable.
+- **Settings switches** show their whole explanation instead of cutting it after three lines.
 
 ### Documentation
 - README: the Ctrl series table now lists DiagCtrl, the new offline phone test and report app. Docs only; the app itself is unchanged.

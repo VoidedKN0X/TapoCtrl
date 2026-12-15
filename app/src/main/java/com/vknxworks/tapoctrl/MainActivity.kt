@@ -24,6 +24,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Debug builds only (QA on a phone with a password manager): no autofill pop-ups over the test's fields.
+        // Release builds keep the normal autofill behaviour.
+        if (BuildConfig.DEBUG) window.decorView.importantForAutofill = android.view.View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
         enableEdgeToEdge()
         setContent { CtrlWindow(this) { AppRoot() } }
     }

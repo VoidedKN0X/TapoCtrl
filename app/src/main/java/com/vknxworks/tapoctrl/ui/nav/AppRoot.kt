@@ -1,4 +1,9 @@
 package com.vknxworks.tapoctrl.ui.nav
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.only
 
 import com.vknxworks.tapoctrl.ui.theme.pulseBackground
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,7 +35,7 @@ fun AppRoot() {
     val navigator = remember(navController) { Navigator(navController) }
     CompositionLocalProvider(LocalNavigator provides navigator) {
         Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent, contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground) {
-            NavHost(navController, startDestination = HomeRoute) {
+            NavHost(navController, startDestination = HomeRoute, modifier = Modifier.windowInsetsPadding(sideInsets())) {
                 composable<HomeRoute> { HomeScreen() }
                 composable<AddRoute> { AddDeviceScreen() }
                 composable<AccountRoute> { AccountScreen() }
@@ -45,3 +50,12 @@ fun AppRoot() {
         }
     }
 }
+
+/**
+ * Sideways, the navigation buttons and the camera cutout sit at the left or right edge: the screens keep clear of
+ * them (the background still runs edge to edge).
+ */
+@Composable
+private fun sideInsets(): androidx.compose.foundation.layout.WindowInsets =
+    androidx.compose.foundation.layout.WindowInsets.navigationBars.union(androidx.compose.foundation.layout.WindowInsets.displayCutout)
+        .only(androidx.compose.foundation.layout.WindowInsetsSides.Horizontal)
