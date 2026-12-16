@@ -4,6 +4,16 @@ What changed in each TapoCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.14.2 (2026-12-16)
+
+Checked on a phone (Oppo, Android 17) with a debug build: the Devices screen before an account is entered, the new button and the account screen it opens. Talking to devices is unchanged in this release.
+
+### Fixed
+- **"Enter your Tapo account" on the Devices screen** looked like a heading with nothing to tap (the whole block could be tapped, but nothing showed it). It now has an **Enter account** button that opens the Tapo account screen.
+
+### Development
+- Debug builds can reach the simulated devices of TapoCtrl-Linux's `tools/mock-tapo` through `adb reverse` for testing on a phone (off unless a marker file is placed in the debug app's own storage). Release builds contain only an inert stub and behave exactly as before.
+
 ## v0.14.1 (2026-12-15)
 
 Checked on a phone with a debug build before this release was published: Back, landscape, large text, Dutch and scrolling the empty screen. The settings switch change is checked in code only.

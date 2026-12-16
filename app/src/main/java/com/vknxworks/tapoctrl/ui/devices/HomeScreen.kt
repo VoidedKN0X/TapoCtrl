@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.ViewAgenda
@@ -50,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vknxworks.tapoctrl.R
+import com.vknxworks.tapoctrl.ui.components.CtrlButton
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.outlined.Check
@@ -276,9 +278,11 @@ private fun StartEmptyDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
 
 @Composable
 private fun AccountPrompt(modifier: Modifier, onClick: () -> Unit) {
-    CtrlHeroCard(stringResource(R.string.account_title), modifier.fillMaxWidth(), onClick = onClick) {
+    // The button is the card's one control: the text alone read like a heading with nothing to tap.
+    CtrlHeroCard(stringResource(R.string.account_title), modifier.fillMaxWidth()) {
         Text(stringResource(R.string.account_prompt_title), style = MaterialTheme.typography.titleLarge)
         Text(stringResource(R.string.account_prompt_body), style = MaterialTheme.typography.bodyMedium)
+        CtrlButton(stringResource(R.string.account_prompt_action), onClick, icon = Icons.Outlined.Key)
     }
 }
 

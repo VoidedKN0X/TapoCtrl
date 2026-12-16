@@ -64,6 +64,7 @@
     <string name="account_title">Compte Tapo</string>
     <string name="account_prompt_title">Saisissez votre compte Tapo</string>
     <string name="account_prompt_body">Vos appareils ne répondent qu\'au compte avec lequel ils ont été configurés. Saisissez-le une fois ; il reste sur ce téléphone.</string>
+    <string name="account_prompt_action">Saisir le compte</string>
     <string name="account_intro">Vos prises, ampoules et caméras vérifient le compte Tapo avec lequel elles ont été configurées. Saisissez son adresse e-mail et son mot de passe une fois. TapoCtrl les transforme en hachages que les appareils vérifient, ne conserve que ceux-ci et oublie le mot de passe (sauf si vous le conservez ci-dessous pour un ancien firmware).</string>
     <string name="account_replace_intro">Pour changer de compte (par exemple après avoir changé votre mot de passe Tapo), saisissez-le à nouveau.</string>
     <string name="account_email">E-mail</string>

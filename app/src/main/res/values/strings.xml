@@ -62,6 +62,7 @@
     <string name="account_title">Tapo account</string>
     <string name="account_prompt_title">Enter your Tapo account</string>
     <string name="account_prompt_body">Your devices only answer to the account they were set up with. Enter it once; it stays on this phone.</string>
+    <string name="account_prompt_action">Enter account</string>
     <string name="account_intro">Your plugs, bulbs and cameras check the Tapo account they were set up with. Enter its email and password once. TapoCtrl turns them into the hashes the devices check, keeps only those, and forgets the password (unless you keep it for older firmware below).</string>
     <string name="account_replace_intro">To change the account (for example after changing your Tapo password), enter it again.</string>
     <string name="account_email">Email</string>

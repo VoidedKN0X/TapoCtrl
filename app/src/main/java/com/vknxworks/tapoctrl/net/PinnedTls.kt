@@ -61,7 +61,8 @@ object PinnedTls {
         readMs: Int = 10_000,
     ): Reply {
         if (!LanAddress.isPrivate(ip)) throw IOException("Not a local address")
-        val url = URL("https", LanAddress.text(ip), 443, path)
+        val (target, port) = TestLoopback.target(ip, 443)
+        val url = URL("https", target, port, path)
         val c = url.openConnection(Proxy.NO_PROXY) as HttpsURLConnection
         try {
             c.sslSocketFactory = context(pin).socketFactory
@@ -110,7 +111,8 @@ object PinnedTls {
         val host = LanAddress.text(ip)
         val raw = Socket(Proxy.NO_PROXY)
         try {
-            raw.connect(InetSocketAddress(ip, 443), timeoutMs)
+            val (target, port) = TestLoopback.target(ip, 443)
+            raw.connect(InetSocketAddress(target, port), timeoutMs)
             raw.soTimeout = timeoutMs
             val s = ctx.socketFactory.createSocket(raw, host, 443, true) as SSLSocket
             try {

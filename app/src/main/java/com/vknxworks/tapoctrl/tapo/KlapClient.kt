@@ -1,6 +1,7 @@
 package com.vknxworks.tapoctrl.tapo
 
 import com.vknxworks.tapoctrl.net.LanAddress
+import com.vknxworks.tapoctrl.net.TestLoopback
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -73,7 +74,8 @@ internal object LanHttp {
         contentType: String = "application/octet-stream",
     ): Reply {
         if (!LanAddress.isPrivate(ip)) throw TapoException.NotLocal()
-        val url = URL("http", LanAddress.text(ip), 80, path)
+        val (host, port) = TestLoopback.target(ip, 80)
+        val url = URL("http", host, port, path)
         val c = url.openConnection(Proxy.NO_PROXY) as HttpURLConnection
         try {
             c.instanceFollowRedirects = false

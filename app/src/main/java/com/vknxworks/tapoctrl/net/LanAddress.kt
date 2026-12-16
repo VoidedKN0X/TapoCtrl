@@ -23,6 +23,7 @@ object LanAddress {
     }
 
     fun isPrivate(a: InetAddress): Boolean {
+        if (TestLoopback.allows(a)) return true
         val b = a.address.map { it.toInt() and 0xFF }
         return when (a) {
             is Inet4Address ->

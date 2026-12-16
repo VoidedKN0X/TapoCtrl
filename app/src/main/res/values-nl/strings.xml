@@ -54,6 +54,7 @@
     <string name="account_title">Tapo-account</string>
     <string name="account_prompt_title">Geef je Tapo-account in</string>
     <string name="account_prompt_body">Je toestellen antwoorden alleen aan het account waarmee ze ingesteld zijn. Geef het één keer in; het blijft op deze telefoon.</string>
+    <string name="account_prompt_action">Account ingeven</string>
     <string name="account_intro">Je stekkers, lampen en camera\'s controleren het Tapo-account waarmee ze ingesteld zijn. Geef het e-mailadres en wachtwoord één keer in. TapoCtrl maakt er de hashes van die de toestellen controleren, houdt alleen die bij en vergeet het wachtwoord (tenzij je het hieronder bijhoudt voor oudere firmware).</string>
     <string name="account_replace_intro">Om het account te wijzigen (bijvoorbeeld nadat je je Tapo-wachtwoord veranderde), geef je het opnieuw in.</string>
     <string name="account_email">E-mailadres</string>

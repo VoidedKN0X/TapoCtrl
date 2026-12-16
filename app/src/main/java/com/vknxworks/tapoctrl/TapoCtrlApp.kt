@@ -12,6 +12,7 @@ class TapoCtrlApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        com.vknxworks.tapoctrl.net.TestLoopback.init(this)
         container = AppContainer(this)
         // The app lock: locks after the chosen time away ("Lock again").
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {

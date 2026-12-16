@@ -64,6 +64,7 @@
     <string name="account_title">Tapo-Konto</string>
     <string name="account_prompt_title">Gib dein Tapo-Konto ein</string>
     <string name="account_prompt_body">Deine Geräte antworten nur dem Konto, mit dem sie eingerichtet wurden. Gib es einmal ein; es bleibt auf diesem Smartphone.</string>
+    <string name="account_prompt_action">Konto eingeben</string>
     <string name="account_intro">Deine Steckdosen, Lampen und Kameras prüfen das Tapo-Konto, mit dem sie eingerichtet wurden. Gib dessen E-Mail und Passwort einmal ein. TapoCtrl macht daraus die Hashes, die die Geräte prüfen, behält nur diese und vergisst das Passwort (außer du behältst es unten für ältere Firmware).</string>
     <string name="account_replace_intro">Um das Konto zu ändern (zum Beispiel nach einer Änderung deines Tapo-Passworts), gib es erneut ein.</string>
     <string name="account_email">E-Mail</string>
