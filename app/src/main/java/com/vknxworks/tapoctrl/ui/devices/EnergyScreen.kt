@@ -41,6 +41,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vknxworks.tapoctrl.R
@@ -267,7 +268,7 @@ private fun BarChart(s: EnergySeries, selected: Int?, onTap: (Int) -> Unit) {
         Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
             s.bars.forEachIndexed { i, b ->
                 Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    if (i % every == 0) Text(barLabel(s.range, b, full = false), style = CtrlType.Label, color = CtrlColors.Muted, maxLines = 1, softWrap = false)
+                    if (i % every == 0) Text(barLabel(s.range, b, full = false), style = CtrlType.Label, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 }
             }
         }

@@ -349,7 +349,7 @@ private fun ArrangeRow(name: String, room: String, onUp: (() -> Unit)?, onDown: 
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(room.ifBlank { stringResource(R.string.room_none) }, style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1)
+                Text(room.ifBlank { stringResource(R.string.room_none) }, style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             CtrlSquareButton(Icons.Outlined.MeetingRoom, stringResource(R.string.room), onClick = onRoom, size = 40.dp)
             Spacer(Modifier.width(6.dp))
