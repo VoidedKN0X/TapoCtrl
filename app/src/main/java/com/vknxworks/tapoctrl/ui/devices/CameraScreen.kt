@@ -59,7 +59,7 @@ import kotlinx.coroutines.launch
 /**
  * One camera: privacy mode, pan and tilt with the camera's saved positions (cameras that have them), its details
  * and restart. Opening and refreshing only read; each command is sent from a tap and never sent twice.
- * No live video.
+ * The live picture comes first (see [CameraLiveView]).
  */
 @Composable
 fun CameraScreen(id: String) {
@@ -101,6 +101,8 @@ fun CameraScreen(id: String) {
             }
 
             val privacy = cam?.privacy
+            // The live picture, once the camera's sign-in works.
+            if (state?.error == null && cam != null) CameraLiveView(device.ip, privacy, Modifier.padding(horizontal = Gutter, vertical = 6.dp))
             CtrlHeroCard(
                 label = stringResource(R.string.camera_privacy),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 10.dp),

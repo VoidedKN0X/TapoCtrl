@@ -1,0 +1,6 @@
+# The permissions TapoCtrl's release APK asks for (checked in CI by .github/scripts/check-permissions.sh).
+# A change here needs a line in the README's permissions section too.
+android.permission.ACCESS_NETWORK_STATE  # knowing whether there is a connection before trying
+android.permission.HIDE_OVERLAY_WINDOWS  # no floating windows of other apps over the lock and PIN screens
+android.permission.INTERNET  # talking to the servers you set up
+android.permission.USE_BIOMETRIC  # fingerprint unlock of the app lock

@@ -26,7 +26,7 @@
     <string name="status_sign_in">Controleer account</string>
     <string name="status_old_firmware">Oudere firmware</string>
     <string name="status_unknown">Verbinden</string>
-    <string name="err_not_local">Dat is geen adres op je thuisnetwerk. TapoCtrl verbindt alleen met privéadressen zoals 192.168.x.x of 10.x.x.x.</string>
+    <string name="err_not_local">Dat is geen adres op je thuisnetwerk. TapoCtrl verbindt alleen met privéadressen zoals 192.168… of 10.x.x.x.</string>
     <string name="err_unreachable">Geen antwoord. Staat het toestel aan, en zit deze telefoon op zijn netwerk (thuis, of via een vpn zoals Tailscale met een route ernaartoe)?</string>
     <string name="err_wrong_account">Dit toestel aanvaardt je Tapo-account niet; controleer het e-mailadres en wachtwoord bij Tapo-account.</string>
     <string name="err_no_account">Geef eerst je Tapo-account in, zodat TapoCtrl met dit toestel kan praten.</string>
@@ -369,7 +369,7 @@
     <string name="scan_range_label">Netwerkbereik</string>
     <string name="scan_range_invalid">Typ een bereik als adres/prefix, zoals 192.168.1.0/24.</string>
     <string name="scan_range_too_large">Dat bereik is te groot: hoogstens een /22 (1022 adressen), zoals 192.168.0.0/22.</string>
-    <string name="scan_range_not_private">Alleen privébereiken: 10.x.x.x, 172.16–31.x.x, 192.168.x.x of 100.64–127.x.x.</string>
+    <string name="scan_range_not_private">Alleen privébereiken: 10.x.x.x, 172.16–31.x.x, 192.168… of 100.64–127.x.x.</string>
     <string name="scan_range_count">%1$d adressen</string>
     <string name="scan_start">Scannen</string>
     <string name="scan_progress">%1$d van %2$d adressen gevraagd</string>
@@ -381,6 +381,23 @@
     <string name="island_reduce_transparency_subtitle">Effen panelen in plaats van glas, niets wazig</string>
     <string name="hero_devices_on">Apparaten aan</string>
     <string name="hero_devices_of">van %1$d apparaten</string>
+    <string name="hero_devices_of_one">van 1 apparaat</string>
     <!-- Easter eggs -->
     <string name="egg_disco">🪩 Discomodus!</string>
+    <string name="live_view">Live beeld</string>
+    <string name="live_retry">Opnieuw proberen</string>
+    <string name="live_privacy_on">De privacymodus staat aan: de camera filmt niet. Zet hem uit om het beeld te zien.</string>
+    <string name="live_needs_account">Vul eerst je Tapo-account in.</string>
+    <string name="live_wrong_account">De camera aanvaardde het wachtwoord van je Tapo-account niet voor zijn beeld.</string>
+    <string name="live_unreachable">Het beeld van de camera is niet bereikbaar. Hij antwoordt op poort 8800, alleen op je eigen netwerk.</string>
+    <string name="live_ended">Het beeld is gestopt. De camera is misschien herstart of in privacymodus gegaan.</string>
+    <string name="live_not_understood">Deze camera stuurt zijn beeld op een manier die TapoCtrl nog niet kent.</string>
+    <string name="live_cant_show">Het beeld kan niet worden getoond.</string>
+    <string name="live_quality">Beeldkwaliteit</string>
+    <string name="live_full">Volledig scherm</string>
+    <string name="live_exit_full">Volledig scherm verlaten</string>
+    <string name="live_check_title">Is dit de juiste camera?</string>
+    <string name="live_check_body">Dit ziet de camera nu. Het beeld komt rechtstreeks van de camera over je wifi, zonder geluid.</string>
+    <string name="live_keep">Behouden</string>
+    <string name="live_not_this">Niet deze, verwijderen</string>
 </resources>

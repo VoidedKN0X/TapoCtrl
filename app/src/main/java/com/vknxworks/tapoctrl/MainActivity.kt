@@ -46,7 +46,7 @@ fun CtrlWindow(activity: ComponentActivity, content: @Composable () -> Unit) {
         onDispose { }
     }
     val settings by c.settings.settings.collectAsStateWithLifecycle()
-    val secure = settings.hideScreenshots || lockCovering(c.vault)
+    val secure = settings.hideScreenshots || lockCovering(c.vault) || com.vknxworks.tapoctrl.ui.lock.SecureScreens.forced > 0
     val blankRecents = settings.hideRecents || c.vault.enabled
     // No overlays over the lock and PIN screens, and their content hidden from accessibility misuse.
     GuardWindow(lockCovering(c.vault), sensitive = true)

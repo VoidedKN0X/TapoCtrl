@@ -30,7 +30,7 @@
     <string name="status_unknown">Connecting</string>
 
     <!-- Errors -->
-    <string name="err_not_local">That isn\'t an address on your home network. TapoCtrl only connects to private addresses such as 192.168.x.x or 10.x.x.x.</string>
+    <string name="err_not_local">That isn\'t an address on your home network. TapoCtrl only connects to private addresses such as 192.168… or 10.x.x.x.</string>
     <string name="err_unreachable">No answer. Is the device on, and is this phone on its network (at home, or through a VPN such as Tailscale with a route to it)?</string>
     <string name="err_wrong_account">This device doesn\'t accept your Tapo account; check the email and password under Tapo account.</string>
     <string name="err_no_account">Enter your Tapo account first, so TapoCtrl can talk to this device.</string>
@@ -330,7 +330,7 @@
     <string name="scan_range_label">Network range</string>
     <string name="scan_range_invalid">Type a range as address/prefix, such as 192.168.1.0/24.</string>
     <string name="scan_range_too_large">That range is too large: at most a /22 (1022 addresses), such as 192.168.0.0/22.</string>
-    <string name="scan_range_not_private">Only private ranges: 10.x.x.x, 172.16–31.x.x, 192.168.x.x or 100.64–127.x.x.</string>
+    <string name="scan_range_not_private">Only private ranges: 10.x.x.x, 172.16–31.x.x, 192.168… or 100.64–127.x.x.</string>
     <string name="scan_range_count">%1$d addresses</string>
     <string name="scan_start">Scan</string>
     <string name="scan_progress">%1$d of %2$d addresses asked</string>
@@ -342,6 +342,23 @@
     <string name="island_reduce_transparency_subtitle">Solid panels instead of glass, nothing blurred</string>
     <string name="hero_devices_on">Devices on</string>
     <string name="hero_devices_of">of %1$d devices</string>
+    <string name="hero_devices_of_one">of 1 device</string>
     <!-- Easter eggs -->
     <string name="egg_disco">🪩 Disco mode!</string>
+    <string name="live_view">Live picture</string>
+    <string name="live_retry">Try again</string>
+    <string name="live_privacy_on">Privacy mode is on: the camera isn\'t filming. Turn it off to see the picture.</string>
+    <string name="live_needs_account">Enter your Tapo account first.</string>
+    <string name="live_wrong_account">The camera didn\'t accept your Tapo account\'s password for its video.</string>
+    <string name="live_unreachable">The camera\'s video can\'t be reached. It answers on port 8800, on your own network only.</string>
+    <string name="live_ended">The picture stopped. The camera may have restarted or gone into privacy mode.</string>
+    <string name="live_not_understood">This camera sends its video in a way TapoCtrl doesn\'t know yet.</string>
+    <string name="live_cant_show">The picture can\'t be shown.</string>
+    <string name="live_quality">Picture quality</string>
+    <string name="live_full">Full screen</string>
+    <string name="live_exit_full">Leave full screen</string>
+    <string name="live_check_title">Is this the right camera?</string>
+    <string name="live_check_body">This is what the camera sees now. The picture comes straight from the camera over your Wi-Fi, without sound.</string>
+    <string name="live_keep">Keep it</string>
+    <string name="live_not_this">Not this one, remove it</string>
 </resources>

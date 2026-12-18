@@ -32,7 +32,7 @@
     <string name="status_unknown">Connexion</string>
 
     <!-- Errors -->
-    <string name="err_not_local">Ce n\'est pas une adresse de votre réseau domestique. TapoCtrl se connecte uniquement à des adresses privées comme 192.168.x.x ou 10.x.x.x.</string>
+    <string name="err_not_local">Ce n\'est pas une adresse de votre réseau domestique. TapoCtrl se connecte uniquement à des adresses privées comme 192.168… ou 10.x.x.x.</string>
     <string name="err_unreachable">Pas de réponse. L\'appareil est-il allumé, et ce téléphone est-il sur son réseau (à la maison, ou via un VPN comme Tailscale avec une route vers celui-ci) ?</string>
     <string name="err_wrong_account">Cet appareil n\'accepte pas votre compte Tapo ; vérifiez l\'adresse e-mail et le mot de passe sous Compte Tapo.</string>
     <string name="err_no_account">Saisissez d\'abord votre compte Tapo pour que TapoCtrl puisse communiquer avec cet appareil.</string>
@@ -403,7 +403,7 @@
     <string name="scan_range_label">Plage réseau</string>
     <string name="scan_range_invalid">Saisissez une plage au format adresse/préfixe, par exemple 192.168.1.0/24.</string>
     <string name="scan_range_too_large">Cette plage est trop grande : au plus un /22 (1022 adresses), par exemple 192.168.0.0/22.</string>
-    <string name="scan_range_not_private">Plages privées uniquement : 10.x.x.x, 172.16–31.x.x, 192.168.x.x ou 100.64–127.x.x.</string>
+    <string name="scan_range_not_private">Plages privées uniquement : 10.x.x.x, 172.16–31.x.x, 192.168… ou 100.64–127.x.x.</string>
     <string name="scan_range_count">%1$d adresses</string>
     <string name="scan_start">Analyser</string>
     <string name="scan_progress">%1$d adresses interrogées sur %2$d</string>
@@ -415,6 +415,23 @@
     <string name="island_reduce_transparency_subtitle">Des panneaux pleins au lieu du verre, sans flou</string>
     <string name="hero_devices_on">Appareils allumés</string>
     <string name="hero_devices_of">sur %1$d appareils</string>
+    <string name="hero_devices_of_one">sur 1 appareil</string>
     <!-- Easter eggs -->
     <string name="egg_disco">🪩 Mode disco !</string>
+    <string name="live_view">Image en direct</string>
+    <string name="live_retry">Réessayer</string>
+    <string name="live_privacy_on">Le mode confidentialité est activé : la caméra ne filme pas. Désactivez-le pour voir l\'image.</string>
+    <string name="live_needs_account">Saisissez d\'abord votre compte Tapo.</string>
+    <string name="live_wrong_account">La caméra n\'a pas accepté le mot de passe de votre compte Tapo pour sa vidéo.</string>
+    <string name="live_unreachable">La vidéo de la caméra est injoignable. Elle répond sur le port 8800, uniquement sur votre propre réseau.</string>
+    <string name="live_ended">L\'image s\'est arrêtée. La caméra a peut-être redémarré ou est passée en mode confidentialité.</string>
+    <string name="live_not_understood">Cette caméra envoie sa vidéo d\'une façon que TapoCtrl ne connaît pas encore.</string>
+    <string name="live_cant_show">L\'image ne peut pas être affichée.</string>
+    <string name="live_quality">Qualité de l\'image</string>
+    <string name="live_full">Plein écran</string>
+    <string name="live_exit_full">Quitter le plein écran</string>
+    <string name="live_check_title">Est-ce la bonne caméra ?</string>
+    <string name="live_check_body">Voici ce que la caméra voit maintenant. L\'image vient directement de la caméra par votre Wi-Fi, sans le son.</string>
+    <string name="live_keep">La garder</string>
+    <string name="live_not_this">Pas celle-ci, la retirer</string>
 </resources>

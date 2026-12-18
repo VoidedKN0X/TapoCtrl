@@ -92,6 +92,9 @@ jobs:
           # were deleted by hand; and a release must not be built from files an earlier run left behind.
           cache-disabled: true
 
+      - name: Check the app doesn't log
+        run: bash .github/scripts/check-logging.sh
+
       - name: Build release APK (unsigned)
         run: |
           chmod +x gradlew
@@ -99,27 +102,18 @@ jobs:
           ./gradlew --no-daemon assembleRelease :app:testDebugUnitTest 2>&1 | tee build.log
 
       - name: Check the app is Google-free
-        # Needs no key: UNSIGNED_RELEASE=true (job env) lets the release build type configure without one.
         run: |
-          set -o pipefail
-          # Every library that ends up in the APK, including transitive ones. Nothing from Google
-          # (Play services, Firebase, Guava, Gson, Protobuf, Material Components...) may be in it.
-          ./gradlew --no-daemon -q :app:dependencies --configuration releaseRuntimeClasspath > deps.txt
-          if grep -qE 'com\.google\.|firebase|play-services|gms' deps.txt; then
-            # One annotation per distinct library, with the line that pulls it in, so it shows on the run page.
-            grep -E 'com\.google\.|firebase|play-services|gms' deps.txt | sed -E 's/^[| \\+-]+//; s/ \(\*\)$//' | sort -u | head -20 | while IFS= read -r line; do
-              echo "::error title=Google dependency::${line}"
-            done
-            # And which library brings each one in.
-            grep -oE '(com\.google\.[a-z.]+|[a-z.]*firebase[a-z.]*):[A-Za-z0-9_.-]+' deps.txt | sort -u | head -5 | while IFS= read -r mod; do
-              ./gradlew --no-daemon -q :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency "$mod" \
-                | grep -E '^\s*\\---|^\s*\+---' | sed -E 's/^[| \\+-]+//' | head -4 | while IFS= read -r via; do
-                  echo "::warning title=${mod} comes from::${via}"
-                done
-            done
+          # Nothing from Google Play services, Firebase, ML Kit, Play Core or Tink may end up in the app.
+          # (Guava, a plain Apache-2.0 Java library, comes with AndroidX Media3, as in JellyCtrl and NaviCtrl.)
+          if ! ./gradlew --no-daemon -q :app:dependencies --configuration releaseRuntimeClasspath > deps.txt 2> deps-err.txt; then
+            grep -E 'What went wrong|Exception|error' -A 3 deps-err.txt | head -20 | while IFS= read -r line; do echo "::error title=Dependency audit::${line}"; done
             exit 1
           fi
-          echo "No Google libraries in the release build."
+          if grep -nE 'com\.google\.(android\.gms|firebase|mlkit|android\.play|crypto\.tink)|play-services' deps.txt; then
+            grep -nE 'com\.google\.(android\.gms|firebase|mlkit|android\.play|crypto\.tink)|play-services' deps.txt | head -20 | while IFS= read -r line; do echo "::error title=Google dependency::${line}"; done
+            exit 1
+          fi
+          echo "::notice title=Google-free::No Google Play services, Firebase, ML Kit, Play Core or Tink in the release dependencies"
 
       - name: Check the APK's network permissions
         run: |
@@ -137,6 +131,14 @@ jobs:
             grep -q "android.permission.$p'" perms.txt || grep -q "android.permission.$p\$" perms.txt || { echo "::error::Missing $p"; exit 1; }
           done
           echo "Only INTERNET and ACCESS_NETWORK_STATE (local network only)."
+
+      - name: Check the libraries for known vulnerabilities
+        # Every library in the APK (deps.txt from the Google-free step) against the OSV advisory database.
+        run: python3 -I .github/scripts/check-dependencies.py deps.txt
+
+      - name: Check the APK's permissions
+        # Exactly the permissions in .github/permissions.txt: a new one can't slip into a release.
+        run: bash .github/scripts/check-permissions.sh "$(ls app/build/outputs/apk/release/*.apk | head -1)"
 
       - name: Report build errors
         if: failure()
@@ -219,13 +221,15 @@ jobs:
           ks="$RUNNER_TEMP/release.jks"
           trap 'rm -f "$ks"' EXIT
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$ks"
-          # The same schemes the Android Gradle plugin used for these releases (minSdk 35): APK
-          # Signature Scheme v2 only. Passwords are read from the environment, never the command line.
+          # APK Signature Scheme v2 and v3, with the same key as every earlier release (those were v2
+          # only), so this installs as an update over them. v3 is what lets the key be replaced later
+          # without anyone reinstalling (a rotation record signed by this key); minSdk 35 phones all
+          # read v3. Passwords are read from the environment, never the command line.
           "${tools}apksigner" sign \
             --ks "$ks" --ks-key-alias "$KEY_ALIAS" \
             --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
             --v1-signing-enabled false --v2-signing-enabled true \
-            --v3-signing-enabled false --v4-signing-enabled false \
+            --v3-signing-enabled true --v4-signing-enabled false \
             --out "out/TapoCtrl-${TAG}.apk" work/aligned.apk
           rm -f "$ks"
           echo "release_signed=true" >> "$GITHUB_OUTPUT"
@@ -249,8 +253,10 @@ jobs:
             echo "::error title=Wrong signing key::$apk has $signers signer(s), first ${actual:-none}; expected only the TapoCtrl release key $EXPECTED_CERT_SHA256"
             exit 1
           fi
-          if ! grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' signer.txt; then
-            echo "::error title=Not v2-signed::$apk has no valid APK Signature Scheme v2 signature"
+          # v3 is the scheme phones with Android 9 and later check (minSdk is 35, so all of them; apksigner
+          # then reports v2 as "not used", although the v2 signature is in the file too).
+          if ! grep -q 'Verified using v3 scheme (APK Signature Scheme v3): true' signer.txt; then
+            echo "::error title=Not v3-signed::$apk has no valid APK Signature Scheme v3 signature"
             exit 1
           fi
           "${tools}zipalign" -c -P 16 4 "$apk"

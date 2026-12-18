@@ -4,6 +4,33 @@ What changed in each TapoCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.15.0 (2026-12-18)
+
+Checked on a test phone (Galaxy S9, Android 16) against stand-in devices on a computer, updating from 0.14.2 with an account and a camera saved. **No real Tapo camera has been tested.**
+
+### Added
+- **Camera live view.** See what a camera sees, straight from the camera over your Wi-Fi, signed in with your Tapo account (no separate "camera account" to make, nothing through the cloud).
+  - **When you add a camera**, its picture shows first: "Is this the right camera?" with **Keep it** or **Not this one, remove it**.
+  - **On the camera's page** the picture is at the top: tap it for full screen (sideways), pinch to zoom there, and switch between SD and HD.
+  - Video only: no sound, and no talking back.
+  - It plays only while you look at it. Leaving the page or the app ends the connection, and the screen stays on while a picture shows.
+  - With **privacy mode** on, TapoCtrl says the camera isn't filming instead of showing an error.
+  - Clear messages when the camera doesn't accept your account's password, can't be reached, or stops sending.
+  - Cameras whose firmware encrypts the video with a password built into every camera instead of yours are not supported: TapoCtrl only ever uses your own account.
+
+### Changed
+- The live view plays with AndroidX Media3, which contains Guava, Google's open-source collections library (plain code: no network, no tracking). TapoCtrl still has no Google service or SDK and never contacts Google; the build checks that. The download grows by about 2 MB.
+
+### Security
+- The account screen (email and password) never shows in screenshots or screen recordings.
+- The keyboard is asked not to learn from what you type in TapoCtrl. Words it already knows are still suggested.
+- Releases are signed with APK Signature Scheme v3 as well as v2, with the same key: updates install as before.
+
+### Fixed
+- "of 1 devices" on the Devices screen now reads "of 1 device".
+- With large text, "Privacy mode" and the camera's model each get their own line instead of being cut off.
+- The current tab always shows its name when there is room for it; tiles next to each other are the same height.
+
 ## v0.14.2 (2026-12-16)
 
 Checked on a phone (Oppo, Android 17) with a debug build: the Devices screen before an account is entered, the new button and the account screen it opens. Talking to devices is unchanged in this release.

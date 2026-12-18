@@ -89,12 +89,15 @@ fun AddDeviceScreen() {
     val found = remember { mutableStateListOf<Found>() }
     val self = remember(scanning) { LocalNetwork.wifiAddress(context) }
     var certificate by remember { mutableStateOf<AddResult.ConfirmCertificate?>(null) }
+    // The camera just added (and whether this screen closes afterwards): its live picture, to keep it or not.
+    var preview by remember { mutableStateOf<Pair<com.vknxworks.tapoctrl.data.SavedDevice, Boolean>?>(null) }
 
     fun handle(r: AddResult, address: String, hint: Found?) {
         when (r) {
             is AddResult.Added -> {
                 toast(context, context.getString(R.string.added, address))
-                if (hint == null) nav.back()
+                // A camera: a look at its picture first, so you know it's the one you meant.
+                if (r.device.isCamera) preview = r.device to (hint == null) else if (hint == null) nav.back()
             }
             AddResult.AlreadyAdded -> message = context.getString(R.string.add_already)
             AddResult.NotLocal -> message = context.getString(R.string.err_not_local)
@@ -280,6 +283,27 @@ fun AddDeviceScreen() {
             initial = settings.scanRange.ifBlank { self?.let { LanAddress.text(it).substringBeforeLast('.') + ".0/24" } ?: "" },
             onDismiss = { rangeDialog = false },
             onScan = { range -> rangeDialog = false; scanRange(range) },
+        )
+    }
+    preview?.let { (cam, closeAfter) ->
+        val states by c.devices.states.collectAsStateWithLifecycle()
+        CtrlAlertDialog(
+            onDismissRequest = { preview = null; if (closeAfter) nav.back() },
+            title = { Text(stringResource(R.string.live_check_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    CameraLiveView(cam.ip, states[cam.id]?.camera?.privacy)
+                    // Nothing to see while the camera is in privacy mode: the picture's own message says so.
+                    if (states[cam.id]?.camera?.privacy != true) Text(stringResource(R.string.live_check_body), style = MaterialTheme.typography.bodyMedium)
+                }
+            },
+            confirmButton = { TextButton(onClick = { preview = null; if (closeAfter) nav.back() }) { Text(stringResource(R.string.live_keep), color = CtrlColors.AccentText) } },
+            dismissButton = {
+                TextButton(onClick = {
+                    preview = null
+                    scope.launch { c.devices.remove(cam.id) }
+                }) { Text(stringResource(R.string.live_not_this), color = CtrlColors.Text) }
+            },
         )
     }
     certificate?.let { cert ->

@@ -6,6 +6,8 @@ import android.content.ContextWrapper
 import android.view.View
 import android.view.Window
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.DialogWindowProvider
@@ -75,4 +77,26 @@ private tailrec fun Context.guardActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.guardActivity()
     else -> null
+}
+
+/**
+ * Screens that are always kept out of screenshots, screen recordings and screen sharing, whatever "Hide in
+ * screenshots" says: the ones where an account password is typed. Counted, so two such screens on top of each other
+ * keep it on until the last one closes (see CtrlWindow in MainActivity).
+ */
+object SecureScreens {
+    var forced by androidx.compose.runtime.mutableIntStateOf(0)
+        private set
+
+    fun enter() { forced++ }
+    fun leave() { if (forced > 0) forced-- }
+}
+
+/** Keeps the window out of screenshots and recordings for as long as the calling screen is shown. */
+@Composable
+fun SecureScreen() {
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        SecureScreens.enter()
+        onDispose { SecureScreens.leave() }
+    }
 }

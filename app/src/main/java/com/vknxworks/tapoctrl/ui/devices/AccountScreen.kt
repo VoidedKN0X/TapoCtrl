@@ -62,6 +62,8 @@ import kotlinx.coroutines.withContext
  */
 @Composable
 fun AccountScreen() {
+    // The Tapo account's password is typed (and can be shown) here: never in screenshots or recordings.
+    com.vknxworks.tapoctrl.ui.lock.SecureScreen()
     val context = LocalContext.current
     val c = context.container
     val nav = LocalNavigator.current

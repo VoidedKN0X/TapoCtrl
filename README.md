@@ -28,6 +28,7 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 - **Energy** on plugs that measure it (such as the P110 and P115): power right now, today's and this month's energy, and an estimated cost from the electricity price you set
 - **Energy graphs** on those plugs: today by the hour, the last 7 and 30 days by the day, and the last 12 months by the month, read from the plug's own energy memory (with a total, the highest bar and the estimated cost). Tap a bar for its value, and export the graph as a CSV file. Reading the history never changes anything on the plug
 - **Cameras** (such as the C200): privacy mode on or off, pan and tilt step by step and the positions saved on the camera (on cameras that pan and tilt), the camera's details and restart. Each camera shows on Home with its privacy mode. TapoCtrl connects over HTTPS and trusts only the camera's own certificate, after you confirmed its fingerprint once. No live video
+- **Camera live view:** see what a camera sees, straight from the camera over your Wi-Fi (its stream port 8800, signed in with your Tapo account: no separate "camera account" to make, no cloud). When you add a camera its picture shows first, so you know it's the right one; on the camera's page tap the picture for full screen, pinch to zoom there, and switch between SD and HD. Video only, no sound and no talking back. It plays only while you look at it: leaving the page or the app ends the connection, and with privacy mode on TapoCtrl says so instead of trying. H.264 and H.265. **No real camera has been tested**: it was built from the open-source go2rtc project's description of the protocol and checked against a stand-in camera on a computer. Cameras whose firmware encrypts the stream with a password built into every camera instead of yours are not supported.
 - **Older firmware:** plugs and bulbs that don't have KLAP yet are reached with their older protocol (securePassthrough), picked automatically. A device that has answered with KLAP once is never switched to the older protocol afterwards
 - **Power strips:** every socket of a strip (P300 and similar) with its own on/off switch
 - **Wall switches and dimmers** (S500, S500D, S505 and similar): on/off, and brightness on dimmers
@@ -65,7 +66,7 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 - Your phone on the same Wi-Fi network as your Tapo devices, or connected to it through a VPN with a route to it (for example a Tailscale subnet router on your home network)
 - The Tapo account your devices were set up with (its email and password)
 - Works on any Android ROM as a normal app: stock Android, LineageOS, GrapheneOS, CalyxOS, /e/OS and the phone makers' own systems. It doesn't need root.
-- **Google-free and de-Googled:** no Google Play services, Firebase or other Google libraries, and the app never contacts Google.
+- **Google-free and de-Googled:** no Google Play services, Firebase or any other Google service or SDK, and the app never contacts Google. The camera live view plays with AndroidX Media3, which contains Guava, Google's open-source collections library (plain code, no network, no tracking).
 
 ## Install
 

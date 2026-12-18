@@ -212,7 +212,7 @@ fun HomeScreen() {
                                 value = on.toString(),
                                 label = stringResource(R.string.hero_devices_on),
                                 fraction = if (devices.isNotEmpty()) on.toFloat() / devices.size else 0f,
-                                line = stringResource(R.string.hero_devices_of, devices.size),
+                                line = if (devices.size == 1) stringResource(R.string.hero_devices_of_one) else stringResource(R.string.hero_devices_of, devices.size),
                             )
                         }
                     }

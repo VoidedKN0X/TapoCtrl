@@ -25,8 +25,8 @@ android {
         minSdk = 35
         targetSdk = 36
         // Bump both to publish a new release (see CHANGELOG.md).
-        versionCode = 22
-        versionName = "0.14.2"
+        versionCode = 23
+        versionName = "0.15.0"
         // 64-bit ARM phones only (arm64-v8a), like every Ctrl app.
         ndk { abiFilters += listOf("arm64-v8a") }
     }
@@ -102,19 +102,23 @@ kotlin {
             "androidx.compose.foundation.layout.ExperimentalLayoutApi",
             "androidx.compose.ui.text.ExperimentalTextApi",
             "kotlinx.serialization.ExperimentalSerializationApi",
+            "androidx.media3.common.util.UnstableApi",
         )
     }
 }
 
-// Google-free: no Google library may reach the APK, not even transitively. AndroidX's
-// concurrent-futures pulls Guava's one-interface listenablefuture jar, and profileinstaller
-// (baseline-profile installation, not needed here) pulls concurrent-futures.
+// Google-free means no Google service or SDK (Play services, Firebase, ML Kit…): CI checks that. The camera live view
+// plays with AndroidX Media3, which needs Guava, Google's open-source collections library (no network, no tracking).
+// profileinstaller (baseline-profile installation) isn't needed.
 configurations.configureEach {
-    exclude(group = "com.google.guava")
     exclude(group = "androidx.profileinstaller", module = "profileinstaller")
 }
 
 dependencies {
+    constraints {
+        // Media3 asks for an older Guava with a known flaw (GHSA-xxph-c9ww-hj94): the first release without it.
+        implementation("com.google.guava:guava:33.7.2-android")
+    }
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
@@ -134,6 +138,8 @@ dependencies {
 
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
+    // The camera live view: decoding and showing the camera's video (the stream itself is fetched by tapo/CameraStream).
+    implementation(libs.media3.exoplayer)
 
     // Unit tests of the KLAP crypto and parsing only; never in the APK.
     testImplementation(libs.junit)
