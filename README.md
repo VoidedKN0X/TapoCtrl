@@ -10,6 +10,15 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/VoidedKN0X/TapoCtrl"><img src=".github/assets/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
 
+## Screenshots
+
+<p>
+<img src=".github/assets/screenshots/1-devices.png" width="200" alt="Devices">
+<img src=".github/assets/screenshots/2-bulb.png" width="200" alt="Bulb">
+<img src=".github/assets/screenshots/3-more-devices.png" width="200" alt="More devices">
+<img src=".github/assets/screenshots/4-devices-light.png" width="200" alt="Devices light">
+</p>
+
 ## Features
 
 - **Your devices at a glance:** a grid or list of every plug and bulb with its state and a big on/off button. It refreshes when you open the app and when you pull down
