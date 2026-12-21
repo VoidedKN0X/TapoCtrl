@@ -76,13 +76,6 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 
 **Automatic updates:** on your phone, tap the Obtainium button above. Install [Obtainium](https://github.com/ImranR98/Obtainium) first; the button adds TapoCtrl and installs every new release for you. If the button doesn't open the app, add `https://github.com/VoidedKN0X/TapoCtrl` in Obtainium by hand.
 
-## Getting started
-
-1. **Tapo account:** tap the card at the top and enter the email and password of your Tapo account. They're turned into hashes on the phone right away.
-2. **Add devices:** tap **+**, then **Scan network**, and **Add** next to each device. Or type a device's IP address (your router lists it; giving the device a fixed address there keeps it the same). For a camera, TapoCtrl first shows the fingerprint of the camera's certificate; tap **Trust and add** only on your own network.
-3. **Use them:** the power button on each tile switches it. Tap a tile for brightness, colour, energy, rename, device info and firmware updates.
-4. **Settings** (profile picture): your Tapo account, grid or list, electricity price and currency, and privacy.
-
 ## Is it safe to install?
 
 - **Open source.** All of TapoCtrl's code is in this repo, under the GPL-3.0 licence. Anyone can read it.
@@ -112,6 +105,13 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 | App-internal broadcasts (`com.vknxworks.tapoctrl.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`) | Added by AndroidX so that only TapoCtrl itself can send to its own internal receivers. |
 
 No location, no Wi-Fi state, no nearby devices permission.
+
+## Getting started
+
+1. **Tapo account:** tap the card at the top and enter the email and password of your Tapo account. They're turned into hashes on the phone right away.
+2. **Add devices:** tap **+**, then **Scan network**, and **Add** next to each device. Or type a device's IP address (your router lists it; giving the device a fixed address there keeps it the same). For a camera, TapoCtrl first shows the fingerprint of the camera's certificate; tap **Trust and add** only on your own network.
+3. **Use them:** the power button on each tile switches it. Tap a tile for brightness, colour, energy, rename, device info and firmware updates.
+4. **Settings** (profile picture): your Tapo account, grid or list, electricity price and currency, and privacy.
 
 ## App lock
 
@@ -153,6 +153,10 @@ All of this is in one file in TapoCtrl's private storage, encrypted with AES-256
 An account saved with TapoCtrl 0.5 or earlier has only the two KLAP hashes. Plugs and bulbs keep working; for cameras and older firmware, enter the account again.
 
 The password (when you keep it) and the hashes above are only ever sent to your own devices, inside their encrypted logins: securePassthrough's login (login version 1 sends the password, version 2 a SHA-1 hash, protected by a session key the device sends encrypted with a throwaway RSA key), a camera's older hashed login (the MD5 hash, over the pinned HTTPS connection), or as proofs that never reveal the hash (KLAP, encrypt_type 3, TPAP).
+
+## Security
+
+Found a security problem? Please don't open a public issue: [report it privately](https://github.com/VoidedKN0X/TapoCtrl/security/advisories/new). [SECURITY.md](SECURITY.md) says what counts, which versions get fixes and how releases are built and protected.
 
 ## How TapoCtrl is made
 
