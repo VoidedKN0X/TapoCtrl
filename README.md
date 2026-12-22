@@ -15,7 +15,7 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 <p>
 <img src=".github/assets/screenshots/1-devices.png" width="200" alt="Devices">
 <img src=".github/assets/screenshots/2-bulb.png" width="200" alt="Bulb">
-<img src=".github/assets/screenshots/3-more-devices.png" width="200" alt="More devices">
+<img src=".github/assets/screenshots/3-plug.png" width="200" alt="Plug">
 <img src=".github/assets/screenshots/4-devices-light.png" width="200" alt="Devices light">
 </p>
 
