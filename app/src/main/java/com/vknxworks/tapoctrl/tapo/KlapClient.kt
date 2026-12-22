@@ -42,6 +42,11 @@ sealed class TapoException(message: String, cause: Throwable? = null) : Exceptio
     class AccountIncomplete : TapoException("Account needs entering again")
     /** Older firmware that checks the password itself, which you chose not to keep (Tapo account screen). */
     class NeedsPassword : TapoException("Needs the password")
+    /**
+     * A reply that isn't signed with the session's key for the request it answers: changed on the way, or from
+     * something that isn't the device the session was made with. Its contents are never used.
+     */
+    class BadSignature : TapoException("Reply not signed")
     /** A camera refuses logins for a while after too many wrong ones. */
     class Locked(val seconds: Int?) : TapoException("Locked")
     /**
@@ -157,6 +162,10 @@ class KlapClient(
         if (reply.code != 200) throw TapoException.Unreachable(IOException("HTTP ${reply.code}"))
         val plain = try {
             s.decrypt(seq, reply.body)
+        } catch (e: KlapSignatureException) {
+            // Not the device's answer to this request (or not from this session). A read is asked once more on a
+            // fresh session; after that, and for every command, the reply is thrown away.
+            if (retry && retriesAfterBrokenConnection(method)) throw Retry() else throw TapoException.BadSignature()
         } catch (e: GeneralSecurityException) {
             if (retry && retriesAfterBrokenConnection(method)) throw Retry() else throw TapoException.Unreachable(e)
         } catch (e: IllegalArgumentException) {

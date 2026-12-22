@@ -13,7 +13,7 @@ import java.net.InetAddress
 object LanAddress {
     private val ipv4 = Regex("""^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$""")
 
-    /** A private IPv4 address from text such as "192.168.1.20", or null for anything else. */
+    /** A private IPv4 address from text such as "192.168.0.20", or null for anything else. */
     fun parse(text: String): Inet4Address? {
         val m = ipv4.matchEntire(text.trim()) ?: return null
         val b = m.groupValues.drop(1).map { it.toIntOrNull() ?: return null }

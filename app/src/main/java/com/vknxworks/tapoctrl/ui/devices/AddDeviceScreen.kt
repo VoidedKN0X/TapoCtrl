@@ -196,7 +196,7 @@ fun AddDeviceScreen() {
                     value = ip,
                     onValueChange = { v -> ip = v.filter { it.isDigit() || it == '.' }.take(15); message = null },
                     label = { Text(stringResource(R.string.ip_label)) },
-                    placeholder = { Text("192.168.1.20") },
+                    placeholder = { Text("192.168.0.20") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { if (LanAddress.parse(ip) != null) add(ip, null) }),
@@ -326,7 +326,7 @@ fun AddDeviceScreen() {
     }
 }
 
-/** Asks for the range to scan, such as 192.168.1.0/24, and checks it (private, at most a /22). */
+/** Asks for the range to scan, such as 192.168.0.0/24, and checks it (private, at most a /22). */
 @Composable
 private fun ScanRangeDialog(initial: String, onDismiss: () -> Unit, onScan: (ScanRange) -> Unit) {
     var text by remember { mutableStateOf(initial) }
@@ -347,7 +347,7 @@ private fun ScanRangeDialog(initial: String, onDismiss: () -> Unit, onScan: (Sca
                     value = text,
                     onValueChange = { v -> text = v.filter { it.isDigit() || it == '.' || it == '/' }.take(18) },
                     label = { Text(stringResource(R.string.scan_range_label)) },
-                    placeholder = { Text("192.168.1.0/24") },
+                    placeholder = { Text("192.168.0.0/24") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { (parsed as? ScanRange.Parsed.Ok)?.let { onScan(it.range) } }),

@@ -41,7 +41,7 @@ data class AppSettings(
     val lockTimeout: LockTimeout = LockTimeout.IMMEDIATELY,
     val hideScreenshots: Boolean = false,
     val hideRecents: Boolean = false,
-    /** The last range typed under "Scan a network range" (such as "192.168.1.0/24"); blank when none. */
+    /** The last range typed under "Scan a network range" (such as "192.168.0.0/24"); blank when none. */
     val scanRange: String = "",
 ) {
     /** The tariff as a number, or null when it's blank or not a number. */

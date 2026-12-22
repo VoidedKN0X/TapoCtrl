@@ -2,6 +2,8 @@ package com.vknxworks.tapoctrl.tapo
 
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
 
 /** Something that sends one Tapo method and returns its result: [KlapClient], or a fake in tests. */
 fun interface TapoCaller {
@@ -83,16 +85,47 @@ object TapoMethods {
     )
 
     fun isRead(method: String): Boolean = method in READS
+
+    /** A hub sensor's own record of the last 24 hours (T310, T315). Read-only; asked through the hub. */
+    const val GET_TEMP_HUMIDITY_RECORDS = "get_temp_humidity_records"
+
+    /** What may be asked of a child through its parent without anyone tapping a control. */
+    val CHILD_READS: Set<String> = setOf(GET_TEMP_HUMIDITY_RECORDS)
+
+    /**
+     * The one way a read reaches a child: control_child around a method of [CHILD_READS], without parameters.
+     * Returns the method and parameters to send to the parent.
+     */
+    fun childRead(childId: String, method: String): Pair<String, JsonObject> {
+        require(method in CHILD_READS) { "Not a child read: $method" }
+        return CONTROL_CHILD to buildJsonObject {
+            put("device_id", JsonPrimitive(childId))
+            put("requestData", buildJsonObject { put("method", JsonPrimitive(method)) })
+        }
+    }
+
+    /** Whether [params] of a control_child wrap nothing but a parameterless method of [CHILD_READS]. */
+    fun isChildRead(params: JsonObject?): Boolean {
+        val data = params?.get("requestData") as? JsonObject ?: return false
+        val method = (data["method"] as? JsonPrimitive)?.takeIf { it.isString }?.content ?: return false
+        val inner = data["params"]
+        return method in CHILD_READS && data.keys.all { it == "method" || it == "params" } &&
+            (inner == null || (inner is JsonObject && inner.isEmpty()))
+    }
+
+    /** A call that changes nothing: a method of [READS], or control_child around a child read. */
+    fun isReadCall(method: String, params: JsonObject?): Boolean =
+        isRead(method) || (method == CONTROL_CHILD && isChildRead(params))
 }
 
 /** Thrown when a code path that must only read tries to send anything else. A bug, never shown as normal. */
 class WriteRefused(method: String) : IllegalStateException("Refused to send $method from a read-only path")
 
-/** A view of this caller that can only send [TapoMethods.READS]. */
+/** A view of this caller that can only send [TapoMethods.READS] and, through a parent, [TapoMethods.CHILD_READS]. */
 fun TapoCaller.readOnly(): TapoCaller {
     val inner = this
     return TapoCaller { method, params ->
-        if (!TapoMethods.isRead(method)) throw WriteRefused(method)
+        if (!TapoMethods.isReadCall(method, params)) throw WriteRefused(method)
         inner.call(method, params)
     }
 }
@@ -135,6 +168,12 @@ object DeviceReads {
     }
 
     private const val MAX_CHILD_PAGES = 10
+
+    /** A temperature sensor's last 24 hours, asked through its hub. */
+    suspend fun climateHistory(c: TapoCaller, childId: String, nowEpochSec: Long): ClimateHistory {
+        val (method, params) = TapoMethods.childRead(childId, TapoMethods.GET_TEMP_HUMIDITY_RECORDS)
+        return ClimateHistory.parse(c.readOnly().call(method, params), nowEpochSec)
+    }
 
     suspend fun led(c: TapoCaller): LedInfo = LedInfo.parse(c.readOnly().call(TapoMethods.GET_LED_INFO, null))
 

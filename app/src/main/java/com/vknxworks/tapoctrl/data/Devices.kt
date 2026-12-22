@@ -10,6 +10,7 @@ import com.vknxworks.tapoctrl.data.crypto.SealedText
 import com.vknxworks.tapoctrl.net.LanAddress
 import com.vknxworks.tapoctrl.tapo.AutoOffConfig
 import com.vknxworks.tapoctrl.tapo.ChildInfo
+import com.vknxworks.tapoctrl.tapo.ClimateHistory
 import com.vknxworks.tapoctrl.tapo.ChildReply
 import com.vknxworks.tapoctrl.tapo.Components
 import com.vknxworks.tapoctrl.tapo.DeviceInfo
@@ -751,6 +752,13 @@ class DeviceRepository(
     suspend fun energyHistory(id: String, range: EnergyRange): EnergySeries {
         val c = current(id)?.let { client(it.ip) } ?: throw TapoException.NotLocal()
         return DeviceReads.energyHistory(c, range, java.time.LocalDateTime.now())
+    }
+
+    /** A hub sensor's last 24 hours. Reads only (get_temp_humidity_records through the hub). */
+    suspend fun climateHistory(id: String, childId: String): ClimateHistory {
+        val d = current(id) ?: throw TapoException.Unreachable(null)
+        val c = client(d.ip) ?: throw TapoException.NotLocal()
+        return DeviceReads.climateHistory(c, childId, System.currentTimeMillis() / 1000)
     }
 
     suspend fun latestFirmware(id: String): FirmwareInfo {

@@ -33,6 +33,7 @@
     <string name="err_not_local">That isn\'t an address on your home network. TapoCtrl only connects to private addresses such as 192.168… or 10.x.x.x.</string>
     <string name="err_unreachable">No answer. Is the device on, and is this phone on its network (at home, or through a VPN such as Tailscale with a route to it)?</string>
     <string name="err_wrong_account">This device doesn\'t accept your Tapo account; check the email and password under Tapo account.</string>
+    <string name="err_bad_signature">The answer wasn\'t signed by this device for what TapoCtrl asked, so it was ignored. If this keeps happening, something else on the network may be answering at this address.</string>
     <string name="err_no_account">Enter your Tapo account first, so TapoCtrl can talk to this device.</string>
     <string name="err_legacy">TapoCtrl couldn\'t talk to this device\'s older firmware. Updating its firmware with the Tapo app may help.</string>
     <string name="err_device">The device refused the request (error %1$d).</string>
@@ -193,7 +194,7 @@
     <string name="sockets_footer">Each socket switches on its own. A tap sends the change for that socket only.</string>
     <string name="socket_n">Socket %1$d</string>
     <string name="group_hub_children">Sensors and switches</string>
-    <string name="hub_children_footer">What the hub reports about the sensors and switches paired with it. Sensors are shown only: TapoCtrl doesn\'t change their settings. Pull down on Home or tap Refresh for the latest readings.</string>
+    <string name="hub_children_footer">What the hub reports about the sensors and switches paired with it. Sensors are shown only: TapoCtrl doesn\'t change their settings. Pull down on Home or tap Refresh for the latest readings. Tap a temperature sensor for its last 24 hours.</string>
     <string name="child_offline">Offline</string>
     <string name="child_low_battery">Battery low</string>
     <string name="contact_open">Open</string>
@@ -325,10 +326,10 @@
     <string name="add_camera_no_answer">The scan found a camera at %1$s, but it didn\'t answer on HTTPS (port 443). Check that it\'s on and that this phone can reach it.</string>
     <string name="scan_range">Scan a network range</string>
     <string name="scan_range_sub">Last range: %1$s</string>
-    <string name="scan_range_sub_none">For a network you reach through a VPN, such as 192.168.1.0/24</string>
-    <string name="scan_range_body">Type the network your Tapo devices are on, such as 192.168.1.0/24 (at most a /22, 1022 addresses; private ranges only). Away from home this works only through a VPN with a route to that network, such as a Tailscale subnet route. TP-Link\'s discovery broadcast doesn\'t cross a VPN, so TapoCtrl asks each address on its own; that takes a little longer.</string>
+    <string name="scan_range_sub_none">For a network you reach through a VPN, such as 192.168.0.0/24</string>
+    <string name="scan_range_body">Type the network your Tapo devices are on, such as 192.168.0.0/24 (at most a /22, 1022 addresses; private ranges only). Away from home this works only through a VPN with a route to that network, such as a Tailscale subnet route. TP-Link\'s discovery broadcast doesn\'t cross a VPN, so TapoCtrl asks each address on its own; that takes a little longer.</string>
     <string name="scan_range_label">Network range</string>
-    <string name="scan_range_invalid">Type a range as address/prefix, such as 192.168.1.0/24.</string>
+    <string name="scan_range_invalid">Type a range as address/prefix, such as 192.168.0.0/24.</string>
     <string name="scan_range_too_large">That range is too large: at most a /22 (1022 addresses), such as 192.168.0.0/22.</string>
     <string name="scan_range_not_private">Only private ranges: 10.x.x.x, 172.16–31.x.x, 192.168… or 100.64–127.x.x.</string>
     <string name="scan_range_count">%1$d addresses</string>
@@ -361,4 +362,13 @@
     <string name="live_check_body">This is what the camera sees now. The picture comes straight from the camera over your Wi-Fi, without sound.</string>
     <string name="live_keep">Keep it</string>
     <string name="live_not_this">Not this one, remove it</string>
+    <string name="climate_history">Last 24 hours</string>
+    <string name="climate_temperature">Temperature</string>
+    <string name="climate_humidity">Humidity</string>
+    <string name="climate_lowest">Lowest</string>
+    <string name="climate_highest">Highest</string>
+    <string name="climate_now">Now</string>
+    <string name="climate_no_data">The sensor has nothing recorded for the last 24 hours yet.</string>
+    <string name="climate_chart_desc">%1$s over the last 24 hours: from %2$s to %3$s. Tap the graph for the value at a moment.</string>
+    <string name="climate_footer">Read from the sensor\'s own record through the hub, on your network: one value every quarter of an hour. Reading it changes nothing on the sensor or the hub. Gaps are times the sensor recorded nothing.</string>
 </resources>

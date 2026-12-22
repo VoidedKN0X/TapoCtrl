@@ -68,9 +68,65 @@ class KlapCryptoTest {
 
     @Test fun decryptResponse() {
         val s = KlapSession(local, remote, KlapCrypto.authHashV2(email, password))
-        val body = ("0000000000000000000000000000000000000000000000000000000000000000" +
+        val body = ("f4bfe129519ca7359c70ea3f53b043363d0775489b278cde7a6343c7171994b5" +
             "be9010eb9d32817e6f67fcd3061326525b2f0b8c968a1cc6b80f3caf81ddf06b9bbffd1a4a3f283a0954b55617289bb1").unhex()
         assertEquals("""{"error_code":0,"result":{"device_on":true}}""", s.decrypt(-1214602356, body).toString(Charsets.UTF_8))
+    }
+
+    /**
+     * Replies as a device signs them. The vectors come from python-kasa 0.13.0's session maths
+     * (KlapEncryptionSession: key, IV, signing key, encrypt, is_signed) and its recipe for the device side
+     * ("devices sign the response for the sequence number of the request"), run with Python's hashlib and
+     * cryptography for "alice@example.org" / "correct horse": not from this code.
+     */
+    private class Vector(val local: ByteArray, val remote: ByteArray, val seq: Int, val reply: String)
+    private val vectors = listOf(
+        Vector(ByteArray(16) { it.toByte() }, ByteArray(16) { (it + 16).toByte() }, 224188041,
+            "b673f35f40e59aa6cd2bac94f8d43b50e46a7e683f0729a70e60da198e0b037c" +
+                "0036853280dcea04c82d43e708b37ea59fde1e666c5cef42d34b06edf0b929649971a4cb989f02a28cdac9582769e44b"),
+        Vector(ByteArray(16) { 0xff.toByte() }, ByteArray(16) { 0x80.toByte() }, -791534043,
+            "e9dd0b64d21d72f52db01edf89ca428946fa94aa3637eba726c189d0f254ec03" +
+                "617e846bf10b7391c450944435d40555c793bb8868cdde748a5c188f72015462792db9f59525950cb2d8246a7bdaec07"),
+    )
+    private fun session(v: Vector) = KlapSession(v.local, v.remote, KlapCrypto.authHashV2("alice@example.org", "correct horse"))
+
+    @Test fun aDevicesSignedReplyIsAccepted() {
+        for (v in vectors) {
+            val s = session(v)
+            assertEquals(v.seq, s.seq + 1) // the first request of that session
+            val body = v.reply.unhex()
+            assertTrue(s.isSigned(v.seq, body))
+            assertEquals("""{"error_code":0,"result":{"device_on":true}}""", s.decrypt(v.seq, body).toString(Charsets.UTF_8))
+        }
+    }
+
+    @Test fun aReplyThatIsNotSignedForTheRequestIsRefused() {
+        fun refused(s: KlapSession, seq: Int, body: ByteArray) {
+            assertFalse(s.isSigned(seq, body))
+            try {
+                s.decrypt(seq, body)
+                org.junit.Assert.fail("accepted")
+            } catch (e: KlapSignatureException) {
+                // refused before anything was decrypted
+            }
+        }
+        val v = vectors[0]
+        val good = v.reply.unhex()
+        // A reply to another request of the same session (replayed, or answers swapped).
+        refused(session(v), v.seq + 1, good)
+        refused(session(v), v.seq - 1, good)
+        // One bit changed in the ciphertext, in the last block and in the first.
+        refused(session(v), v.seq, good.copyOf().also { it[it.size - 1] = (it[it.size - 1].toInt() xor 1).toByte() })
+        refused(session(v), v.seq, good.copyOf().also { it[32] = (it[32].toInt() xor 0x80).toByte() })
+        // One bit changed in the signature, and no signature at all.
+        refused(session(v), v.seq, good.copyOf().also { it[0] = (it[0].toInt() xor 1).toByte() })
+        refused(session(v), v.seq, ByteArray(32) + good.copyOfRange(32, good.size))
+        // Signed in another session: other seeds, or another account.
+        refused(session(vectors[1]), v.seq, good)
+        refused(KlapSession(v.local, v.remote, KlapCrypto.authHashV2("alice@example.org", "wrong")), v.seq, good)
+        // Not a KLAP message: a block cut off, or only a signature.
+        refused(session(v), v.seq, good.copyOf(good.size - 1))
+        refused(session(v), v.seq, good.copyOf(40))
     }
 
     @Test fun roundTripAndWrap() {
@@ -102,11 +158,11 @@ class KlapCryptoTest {
     @Test fun discoveryReply() {
         val json = """{"result":{"device_type":"SMART.TAPOPLUG","device_model":"P110(EU)","ip":"8.8.8.8","mac":"AA-BB-CC-DD-EE-FF",
             "mgt_encrypt_schm":{"encrypt_type":"KLAP","http_port":80}},"error_code":0}"""
-        val f = Discovery.parseDiscoveryReply(ByteArray(16) + json.toByteArray(), "192.168.1.30")!!
-        assertEquals("192.168.1.30", f.ip) // never the address the reply claims
+        val f = Discovery.parseDiscoveryReply(ByteArray(16) + json.toByteArray(), "192.168.0.30")!!
+        assertEquals("192.168.0.30", f.ip) // never the address the reply claims
         assertEquals("P110(EU)", f.model)
         assertFalse(f.legacy)
-        assertNull(Discovery.parseDiscoveryReply(ByteArray(10), "192.168.1.30"))
+        assertNull(Discovery.parseDiscoveryReply(ByteArray(10), "192.168.0.30"))
     }
 
     @Test fun deviceInfo() {
@@ -126,14 +182,14 @@ class KlapCryptoTest {
     }
 
     @Test fun lanOnly() {
-        assertTrue(LanAddress.parse("192.168.1.20") != null)
+        assertTrue(LanAddress.parse("192.168.0.20") != null)
         assertTrue(LanAddress.parse("10.0.0.5") != null)
         assertTrue(LanAddress.parse("172.16.4.1") != null)
         assertTrue(LanAddress.parse("169.254.10.10") != null)
         assertNull(LanAddress.parse("172.32.0.1"))
         assertNull(LanAddress.parse("8.8.8.8"))
         assertNull(LanAddress.parse("example.com"))
-        assertNull(LanAddress.parse("192.168.1.256"))
+        assertNull(LanAddress.parse("192.168.0.256"))
         assertTrue(LanAddress.isPrivate(InetAddress.getByName("fe80::1")))
         assertTrue(LanAddress.isPrivate(InetAddress.getByName("fd00::1")))
         assertFalse(LanAddress.isPrivate(InetAddress.getByName("2001:db8::1")))

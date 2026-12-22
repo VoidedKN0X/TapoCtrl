@@ -29,6 +29,7 @@
     <string name="err_not_local">Dat is geen adres op je thuisnetwerk. TapoCtrl verbindt alleen met privéadressen zoals 192.168… of 10.x.x.x.</string>
     <string name="err_unreachable">Geen antwoord. Staat het toestel aan, en zit deze telefoon op zijn netwerk (thuis, of via een vpn zoals Tailscale met een route ernaartoe)?</string>
     <string name="err_wrong_account">Dit toestel aanvaardt je Tapo-account niet; controleer het e-mailadres en wachtwoord bij Tapo-account.</string>
+    <string name="err_bad_signature">Het antwoord was niet door dit toestel ondertekend voor wat TapoCtrl vroeg en is dus genegeerd. Blijft dit gebeuren, dan antwoordt mogelijk iets anders op het netwerk op dit adres.</string>
     <string name="err_no_account">Geef eerst je Tapo-account in, zodat TapoCtrl met dit toestel kan praten.</string>
     <string name="err_legacy">TapoCtrl kon niet praten met de oudere firmware van dit toestel. De firmware bijwerken met de Tapo-app kan helpen.</string>
     <string name="err_device">Het toestel weigerde de aanvraag (fout %1$d).</string>
@@ -172,7 +173,7 @@
     <string name="sockets_footer">Elk stopcontact schakelt apart. Een tik stuurt de wijziging alleen voor dat stopcontact.</string>
     <string name="socket_n">Stopcontact %1$d</string>
     <string name="group_hub_children">Sensoren en schakelaars</string>
-    <string name="hub_children_footer">Wat de hub meldt over de sensoren en schakelaars die eraan gekoppeld zijn. Sensoren worden alleen getoond: TapoCtrl verandert hun instellingen niet. Trek Home omlaag of tik op Vernieuwen voor de nieuwste metingen.</string>
+    <string name="hub_children_footer">Wat de hub meldt over de sensoren en schakelaars die eraan gekoppeld zijn. Sensoren worden alleen getoond: TapoCtrl verandert hun instellingen niet. Trek Home omlaag of tik op Vernieuwen voor de nieuwste metingen. Tik op een temperatuursensor voor zijn laatste 24 uur.</string>
     <string name="child_offline">Offline</string>
     <string name="child_low_battery">Batterij bijna leeg</string>
     <string name="contact_open">Open</string>
@@ -364,10 +365,10 @@
     <string name="add_camera_no_answer">De scan vond een camera op %1$s, maar die antwoordde niet via HTTPS (poort 443). Controleer of hij aan staat en of deze telefoon hem kan bereiken.</string>
     <string name="scan_range">Een netwerkbereik scannen</string>
     <string name="scan_range_sub">Laatste bereik: %1$s</string>
-    <string name="scan_range_sub_none">Voor een netwerk dat je via een vpn bereikt, zoals 192.168.1.0/24</string>
-    <string name="scan_range_body">Typ het netwerk waarop je Tapo-toestellen zitten, zoals 192.168.1.0/24 (hoogstens een /22, 1022 adressen; alleen privébereiken). Buitenshuis werkt dit alleen via een vpn met een route naar dat netwerk, zoals een Tailscale-subnetroute. Het ontdekkingsbericht van TP-Link gaat niet door een vpn, dus vraagt TapoCtrl elk adres apart; dat duurt iets langer.</string>
+    <string name="scan_range_sub_none">Voor een netwerk dat je via een vpn bereikt, zoals 192.168.0.0/24</string>
+    <string name="scan_range_body">Typ het netwerk waarop je Tapo-toestellen zitten, zoals 192.168.0.0/24 (hoogstens een /22, 1022 adressen; alleen privébereiken). Buitenshuis werkt dit alleen via een vpn met een route naar dat netwerk, zoals een Tailscale-subnetroute. Het ontdekkingsbericht van TP-Link gaat niet door een vpn, dus vraagt TapoCtrl elk adres apart; dat duurt iets langer.</string>
     <string name="scan_range_label">Netwerkbereik</string>
-    <string name="scan_range_invalid">Typ een bereik als adres/prefix, zoals 192.168.1.0/24.</string>
+    <string name="scan_range_invalid">Typ een bereik als adres/prefix, zoals 192.168.0.0/24.</string>
     <string name="scan_range_too_large">Dat bereik is te groot: hoogstens een /22 (1022 adressen), zoals 192.168.0.0/22.</string>
     <string name="scan_range_not_private">Alleen privébereiken: 10.x.x.x, 172.16–31.x.x, 192.168… of 100.64–127.x.x.</string>
     <string name="scan_range_count">%1$d adressen</string>
@@ -400,4 +401,13 @@
     <string name="live_check_body">Dit ziet de camera nu. Het beeld komt rechtstreeks van de camera over je wifi, zonder geluid.</string>
     <string name="live_keep">Behouden</string>
     <string name="live_not_this">Niet deze, verwijderen</string>
+    <string name="climate_history">Laatste 24 uur</string>
+    <string name="climate_temperature">Temperatuur</string>
+    <string name="climate_humidity">Luchtvochtigheid</string>
+    <string name="climate_lowest">Laagste</string>
+    <string name="climate_highest">Hoogste</string>
+    <string name="climate_now">Nu</string>
+    <string name="climate_no_data">De sensor heeft voor de laatste 24 uur nog niets bewaard.</string>
+    <string name="climate_chart_desc">%1$s over de laatste 24 uur: van %2$s tot %3$s. Tik op de grafiek voor de waarde op een moment.</string>
+    <string name="climate_footer">Gelezen uit het eigen geheugen van de sensor, via de hub, op je netwerk: één waarde per kwartier. Het lezen verandert niets aan de sensor of de hub. Gaten zijn momenten waarop de sensor niets heeft bewaard.</string>
 </resources>

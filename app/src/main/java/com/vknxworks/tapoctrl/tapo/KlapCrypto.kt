@@ -89,14 +89,37 @@ class KlapSession(local: ByteArray, remote: ByteArray, auth: ByteArray) {
         return s to (signature + ct)
     }
 
-    /** Decrypts a response to request [seq]: the first 32 bytes are the device's signature. */
+    /**
+     * Whether [body] is a reply the device made for request [seq] in this session: a 32-byte signature
+     * SHA256(sig + seq + ciphertext), then whole AES blocks. The device signs with the sequence number of the
+     * request it answers, so a reply to another request, a reply from another session and a changed ciphertext
+     * all fail. (The same check as python-kasa 0.13's KlapEncryptionSession.is_signed.)
+     */
+    fun isSigned(seq: Int, body: ByteArray): Boolean {
+        if (body.size < 48 || (body.size - 32) % 16 != 0) return false
+        val md = MessageDigest.getInstance("SHA-256")
+        md.update(sig)
+        md.update(KlapCrypto.bytes32(seq))
+        md.update(body, 32, body.size - 32)
+        return MessageDigest.isEqual(md.digest(), body.copyOf(32))
+    }
+
+    /**
+     * Decrypts a response to request [seq]. The first 32 bytes are the device's signature: it is checked before
+     * anything is decrypted, and a reply that fails is [KlapSignatureException] (AES-CBC alone would let someone on
+     * the network change what the reply says).
+     */
     fun decrypt(seq: Int, body: ByteArray): ByteArray {
         require(body.size > 32) { "Response too short" }
+        if (!isSigned(seq, body)) throw KlapSignatureException()
         val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
         cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(key, "AES"), IvParameterSpec(iv(seq)))
         return cipher.doFinal(body, 32, body.size - 32)
     }
 }
+
+/** A KLAP reply whose signature isn't the one this session's keys give for that request. */
+class KlapSignatureException : java.security.GeneralSecurityException("Reply not signed for this request")
 
 fun ByteArray.hex(): String = joinToString("") { "%02x".format(it) }
 fun String.unhex(): ByteArray = chunked(2).map { it.toInt(16).toByte() }.toByteArray()

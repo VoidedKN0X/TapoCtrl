@@ -79,6 +79,7 @@ import com.vknxworks.tapoctrl.ui.components.StatRow
 import com.vknxworks.tapoctrl.ui.components.StatTile
 import com.vknxworks.tapoctrl.ui.components.WarningCard
 import com.vknxworks.tapoctrl.ui.nav.AccountRoute
+import com.vknxworks.tapoctrl.ui.nav.ClimateRoute
 import com.vknxworks.tapoctrl.ui.nav.DeviceInfoRoute
 import com.vknxworks.tapoctrl.ui.nav.EnergyRoute
 import com.vknxworks.tapoctrl.ui.nav.FirmwareRoute
@@ -328,6 +329,7 @@ private fun ChildrenGroup(id: String, info: DeviceInfo?, children: List<ChildInf
     val context = LocalContext.current
     val c = context.container
     val scope = rememberCoroutineScope()
+    val nav = LocalNavigator.current
     val sorted = children.sortedWith(compareBy<ChildInfo> { it.position ?: Int.MAX_VALUE }.thenBy { it.nickname })
     Group(
         stringResource(if (info?.isHub == true) R.string.group_hub_children else R.string.group_sockets),
@@ -351,6 +353,9 @@ private fun ChildrenGroup(id: String, info: DeviceInfo?, children: List<ChildInf
                     listOf(child.model, childStatus(child)).filter { it.isNotEmpty() }.joinToString(" · "),
                     icon = childIcon(child.kind),
                     value = sensorValue(child),
+                    // A temperature sensor keeps its last 24 hours: the row opens them.
+                    showChevron = child.kind == ChildKind.TEMPERATURE,
+                    onClick = if (child.kind == ChildKind.TEMPERATURE) ({ nav.navigate(ClimateRoute(id, child.deviceId)) }) else null,
                 )
             }
         }

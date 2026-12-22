@@ -35,6 +35,7 @@
     <string name="err_not_local">Ce n\'est pas une adresse de votre réseau domestique. TapoCtrl se connecte uniquement à des adresses privées comme 192.168… ou 10.x.x.x.</string>
     <string name="err_unreachable">Pas de réponse. L\'appareil est-il allumé, et ce téléphone est-il sur son réseau (à la maison, ou via un VPN comme Tailscale avec une route vers celui-ci) ?</string>
     <string name="err_wrong_account">Cet appareil n\'accepte pas votre compte Tapo ; vérifiez l\'adresse e-mail et le mot de passe sous Compte Tapo.</string>
+    <string name="err_bad_signature">La réponse n\'était pas signée par cet appareil pour ce que TapoCtrl a demandé ; elle a donc été ignorée. Si cela se répète, autre chose sur le réseau répond peut-être à cette adresse.</string>
     <string name="err_no_account">Saisissez d\'abord votre compte Tapo pour que TapoCtrl puisse communiquer avec cet appareil.</string>
     <string name="err_legacy">TapoCtrl n\'a pas pu communiquer avec l\'ancien firmware de cet appareil. Mettre à jour son firmware avec l\'app Tapo peut aider.</string>
     <string name="err_device">L\'appareil a refusé la demande (erreur %1$d).</string>
@@ -195,7 +196,7 @@
     <string name="sockets_footer">Chaque prise s\'allume et s\'éteint séparément. Un appui n\'envoie le changement que pour cette prise.</string>
     <string name="socket_n">Prise %1$d</string>
     <string name="group_hub_children">Capteurs et interrupteurs</string>
-    <string name="hub_children_footer">Ce que le hub indique sur les capteurs et interrupteurs qui y sont associés. Les capteurs sont uniquement affichés : TapoCtrl ne modifie pas leurs paramètres. Tirez vers le bas sur l\'accueil ou touchez Actualiser pour les dernières mesures.</string>
+    <string name="hub_children_footer">Ce que le hub indique sur les capteurs et interrupteurs qui y sont associés. Les capteurs sont uniquement affichés : TapoCtrl ne modifie pas leurs paramètres. Tirez vers le bas sur l\'accueil ou touchez Actualiser pour les dernières mesures. Touchez un capteur de température pour ses dernières 24 heures.</string>
     <string name="child_offline">Hors ligne</string>
     <string name="child_low_battery">Batterie faible</string>
     <string name="contact_open">Ouvert</string>
@@ -398,10 +399,10 @@
     <string name="add_camera_no_answer">L\'analyse a trouvé une caméra à %1$s, mais elle n\'a pas répondu en HTTPS (port 443). Vérifiez qu\'elle est allumée et que ce téléphone peut la joindre.</string>
     <string name="scan_range">Analyser une plage réseau</string>
     <string name="scan_range_sub">Dernière plage : %1$s</string>
-    <string name="scan_range_sub_none">Pour un réseau joint via un VPN, comme 192.168.1.0/24</string>
-    <string name="scan_range_body">Saisissez le réseau de vos appareils Tapo, par exemple 192.168.1.0/24 (au plus un /22, 1022 adresses ; plages privées uniquement). Hors de chez vous, cela ne fonctionne que via un VPN avec une route vers ce réseau, comme une route de sous-réseau Tailscale. La diffusion de découverte de TP-Link ne traverse pas un VPN : TapoCtrl interroge donc chaque adresse séparément, ce qui prend un peu plus de temps.</string>
+    <string name="scan_range_sub_none">Pour un réseau joint via un VPN, comme 192.168.0.0/24</string>
+    <string name="scan_range_body">Saisissez le réseau de vos appareils Tapo, par exemple 192.168.0.0/24 (au plus un /22, 1022 adresses ; plages privées uniquement). Hors de chez vous, cela ne fonctionne que via un VPN avec une route vers ce réseau, comme une route de sous-réseau Tailscale. La diffusion de découverte de TP-Link ne traverse pas un VPN : TapoCtrl interroge donc chaque adresse séparément, ce qui prend un peu plus de temps.</string>
     <string name="scan_range_label">Plage réseau</string>
-    <string name="scan_range_invalid">Saisissez une plage au format adresse/préfixe, par exemple 192.168.1.0/24.</string>
+    <string name="scan_range_invalid">Saisissez une plage au format adresse/préfixe, par exemple 192.168.0.0/24.</string>
     <string name="scan_range_too_large">Cette plage est trop grande : au plus un /22 (1022 adresses), par exemple 192.168.0.0/22.</string>
     <string name="scan_range_not_private">Plages privées uniquement : 10.x.x.x, 172.16–31.x.x, 192.168… ou 100.64–127.x.x.</string>
     <string name="scan_range_count">%1$d adresses</string>
@@ -434,4 +435,13 @@
     <string name="live_check_body">Voici ce que la caméra voit maintenant. L\'image vient directement de la caméra par votre Wi-Fi, sans le son.</string>
     <string name="live_keep">La garder</string>
     <string name="live_not_this">Pas celle-ci, la retirer</string>
+    <string name="climate_history">Dernières 24 heures</string>
+    <string name="climate_temperature">Température</string>
+    <string name="climate_humidity">Humidité</string>
+    <string name="climate_lowest">Minimum</string>
+    <string name="climate_highest">Maximum</string>
+    <string name="climate_now">Maintenant</string>
+    <string name="climate_no_data">Le capteur n\'a encore rien enregistré pour les dernières 24 heures.</string>
+    <string name="climate_chart_desc">%1$s sur les dernières 24 heures : de %2$s à %3$s. Touchez le graphique pour la valeur à un moment donné.</string>
+    <string name="climate_footer">Lu dans la mémoire du capteur, via le hub, sur votre réseau : une valeur par quart d\'heure. La lecture ne change rien sur le capteur ni sur le hub. Les trous sont des moments où le capteur n\'a rien enregistré.</string>
 </resources>

@@ -12,7 +12,7 @@ import java.nio.file.Files
 /** Encryption at rest: the sealed format (bytes and text), the loss-proof move from an ordinary file, and the data key's rules. */
 class SealedFileTest {
     private val key = ByteArray(32) { (it * 7 + 1).toByte() }
-    private val json = "[{\"id\":\"a\",\"ip\":\"192.168.1.20\"}]".toByteArray()
+    private val json = "[{\"id\":\"a\",\"ip\":\"192.168.0.20\"}]".toByteArray()
 
     private fun tempDir(): File = Files.createTempDirectory("tapoctrl-test").toFile()
 
@@ -135,7 +135,7 @@ class SealedFileTest {
         val sealed = SealedText.seal(key, plain)!!
         assertTrue(SealedText.isSealed(sealed))
         assertFalse(SealedText.isSealed(plain))
-        assertFalse(sealed.contains("192.168.1.20"))
+        assertFalse(sealed.contains("192.168.0.20"))
         assertTrue(plain == SealedText.open(key, sealed))
         assertTrue("" == SealedText.open(key, SealedText.seal(key, "")!!))
         // Two seals of the same text differ (a fresh IV each time) and both open.

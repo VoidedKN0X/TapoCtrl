@@ -27,8 +27,8 @@ class CameraC200Test {
 
     @Test fun c200DiscoveryIsACamera() {
         val reply = """{"error_code": 0, "result": {"decrypted_data": {"connect_ssid": "#MASKED_SSID#", "connect_type": "wireless", "device_id": "0000000000000000000000000000000000000000", "http_port": 443, "last_alarm_time": "1789446359", "last_alarm_type": "motion", "owner": "00000000000000000000000000000000", "sd_status": "offline"}, "device_id": "00000000000000000000000000000000", "device_model": "C200", "device_name": "#MASKED_NAME#", "device_type": "SMART.IPCAMERA", "encrypt_info": {"data": "", "key": "", "sym_schm": "AES"}, "encrypt_type": ["3"], "factory_default": false, "firmware_version": "1.3.17 Build 260112 Rel.54862n(4555)", "hardware_version": "1.0", "ip": "127.0.0.123", "is_support_iot_cloud": true, "mac": "28-EE-52-00-00-00", "mgt_encrypt_schm": {"is_support_https": true}, "protocol_version": 1}}"""
-        val f = Discovery.parseDiscoveryReply(udp(reply), "192.168.1.40")!!
-        assertEquals("192.168.1.40", f.ip) // never the 127.0.0.123 it claims
+        val f = Discovery.parseDiscoveryReply(udp(reply), "192.168.0.40")!!
+        assertEquals("192.168.0.40", f.ip) // never the 127.0.0.123 it claims
         assertEquals("C200", f.model)
         assertEquals("SMART.IPCAMERA", f.type)
         assertEquals("28-EE-52-00-00-00", f.mac)
@@ -39,12 +39,12 @@ class CameraC200Test {
     }
 
     @Test fun tpapCameraDiscoveryIsACamera() {
-        val reply = """{"error_code": 0, "result": {"device_id": "0123456789ABCDEF0123456789ABCDEF", "device_model": "C220", "device_name": "Simulated Camera", "device_type": "SMART.IPCAMERA", "encrypt_info": {"data": "U2ltdWxhdGVkIGRhdGE=", "key": "U2ltdWxhdGVkIGtleQ==", "sym_schm": "AES"}, "encrypt_type": ["4"], "factory_default": false, "firmware_version": "1.4.4 Build 260515 Rel.24570n", "hardware_version": "1.0", "ip": "192.168.1.100", "isResetWiFi": false, "is_support_iot_cloud": true, "mac": "AA-BB-CC-DD-EE-FF", "mgt_encrypt_schm": {"is_support_https": true}, "protocol_version": 1, "sv": 1, "tpap": {"noc": 1, "pake": [2], "port": 443, "tls": 1}}}"""
-        val f = Discovery.parseDiscoveryReply(udp(reply), "192.168.1.41")!!
+        val reply = """{"error_code": 0, "result": {"device_id": "0123456789ABCDEF0123456789ABCDEF", "device_model": "C220", "device_name": "Simulated Camera", "device_type": "SMART.IPCAMERA", "encrypt_info": {"data": "U2ltdWxhdGVkIGRhdGE=", "key": "U2ltdWxhdGVkIGtleQ==", "sym_schm": "AES"}, "encrypt_type": ["4"], "factory_default": false, "firmware_version": "1.4.4 Build 260515 Rel.24570n", "hardware_version": "1.0", "ip": "192.168.0.100", "isResetWiFi": false, "is_support_iot_cloud": true, "mac": "AA-BB-CC-DD-EE-FF", "mgt_encrypt_schm": {"is_support_https": true}, "protocol_version": 1, "sv": 1, "tpap": {"noc": 1, "pake": [2], "port": 443, "tls": 1}}}"""
+        val f = Discovery.parseDiscoveryReply(udp(reply), "192.168.0.41")!!
         assertTrue(f.camera)
         assertTrue(!f.legacy)
         // A KLAP probe answer for the same address doesn't turn it into a plug.
-        val merged = Found("192.168.1.41", encryption = "KLAP").mergedWith(f)
+        val merged = Found("192.168.0.41", encryption = "KLAP").mergedWith(f)
         assertEquals("C220", merged.model)
         assertTrue(merged.camera)
     }

@@ -13,12 +13,12 @@ class ScanRangeTest {
     private fun ok(s: String) = (ScanRange.parse(s) as ScanRange.Parsed.Ok).range
 
     @Test fun rangesAreNormalisedAndCounted() {
-        val r = ok("192.168.1.0/24")
-        assertEquals("192.168.1.0/24", r.text)
+        val r = ok("192.168.0.0/24")
+        assertEquals("192.168.0.0/24", r.text)
         assertEquals(254, r.size)
-        assertEquals("192.168.1.1", LanAddress.text(r.hosts().first()))
-        assertEquals("192.168.1.254", LanAddress.text(r.hosts().last()))
-        assertEquals("192.168.1.0/24", ok(" 192.168.1.77/24 ").text)
+        assertEquals("192.168.0.1", LanAddress.text(r.hosts().first()))
+        assertEquals("192.168.0.254", LanAddress.text(r.hosts().last()))
+        assertEquals("192.168.0.0/24", ok(" 192.168.0.77/24 ").text)
         assertEquals(1022, ok("10.0.4.0/22").size)
         assertEquals("10.0.4.0/22", ok("10.0.5.9/22").text)
         assertEquals(1, ok("172.16.0.9/32").size)
@@ -32,7 +32,7 @@ class ScanRangeTest {
         for (s in listOf("8.8.8.0/24", "172.32.0.0/24", "100.128.0.0/24", "100.63.255.0/24", "169.254.1.0/24", "127.0.0.0/24", "11.0.0.0/24")) {
             assertEquals(s, ScanRange.Parsed.NotPrivate, ScanRange.parse(s))
         }
-        for (s in listOf("", "192.168.1.0", "192.168.1.0/", "192.168.1/24", "192.168.1.300/24", "192.168.1.0/33", "abc", "192.168.1.0/24/1")) {
+        for (s in listOf("", "192.168.0.0", "192.168.0.0/", "192.168.1/24", "192.168.0.300/24", "192.168.0.0/33", "abc", "192.168.0.0/24/1")) {
             assertEquals(s, ScanRange.Parsed.Invalid, ScanRange.parse(s))
         }
         // Every address of an accepted range passes the check every connection goes through.
@@ -48,11 +48,11 @@ class ScanRangeTest {
     }
 
     @Test fun wifiSubnetIsTheSameAsBefore() {
-        val me = LanAddress.parse("192.168.1.23")!!
+        val me = LanAddress.parse("192.168.0.23")!!
         val targets = Discovery.subnet(me)
         assertEquals(253, targets.size)
         assertFalse(targets.contains(me))
-        assertEquals("192.168.1.255", LanAddress.text(Discovery.broadcastOf(me)))
+        assertEquals("192.168.0.255", LanAddress.text(Discovery.broadcastOf(me)))
     }
 
     /** Scanning (Wi-Fi or range) sends only the discovery packet and the KLAP probe: never a device method or a login. */

@@ -5,12 +5,12 @@ import java.net.Inet4Address
 import java.net.InetAddress
 
 /**
- * A network range typed by the user for "Scan a network range" (for example 192.168.1.0/24 reached through a
+ * A network range typed by the user for "Scan a network range" (for example 192.168.0.0/24 reached through a
  * Tailscale subnet route): CIDR notation, at most a /22 (1022 addresses), and entirely inside a private block
  * (10/8, 172.16/12, 192.168/16) or the shared 100.64/10 block. Pure; unit-tested.
  */
 class ScanRange private constructor(private val network: Long, val prefix: Int) {
-    /** The range in normal form, such as "192.168.1.0/24" (also when "192.168.1.77/24" was typed). */
+    /** The range in normal form, such as "192.168.0.0/24" (also when "192.168.0.77/24" was typed). */
     val text: String get() = "${ipText(network)}/$prefix"
 
     /** How many addresses are probed. */

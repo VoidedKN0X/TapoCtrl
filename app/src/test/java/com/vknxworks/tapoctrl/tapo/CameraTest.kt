@@ -62,7 +62,7 @@ class CameraTest {
 
     /** Without a confirmed certificate or a saved account, a camera is never contacted. */
     @Test fun nothingIsSentWithoutCertificateOrAccount() = runBlocking {
-        val ip = InetAddress.getByName("192.168.1.250") as java.net.Inet4Address
+        val ip = InetAddress.getByName("192.168.0.250") as java.net.Inet4Address
         val noPin = CameraClient(ip, { null }) { AccountParts(true, null, CameraSecret.of("x")) }
         try { noPin.call(TapoMethods.CAM_GET_DEVICE_INFO, Camera.deviceInfoParams()); fail() } catch (_: TapoException.CertificateChanged) {}
         val noAccount = CameraClient(ip, { "AA:BB" }) { AccountParts(false, null, null) }
@@ -82,11 +82,11 @@ class CameraTest {
 
     @Test fun discoveryReadsLoginVersionAndCameras() {
         val plug = """{"result":{"device_type":"SMART.TAPOPLUG","device_model":"P100","mac":"AA-BB-CC-DD-EE-FF","mgt_encrypt_schm":{"encrypt_type":"AES","is_support_https":false,"lv":2}},"error_code":0}"""
-        val f = Discovery.parseDiscoveryReply(ByteArray(16) + plug.toByteArray(), "192.168.1.31")!!
+        val f = Discovery.parseDiscoveryReply(ByteArray(16) + plug.toByteArray(), "192.168.0.31")!!
         assertEquals(2, f.loginVersion)
         assertTrue(f.legacy)
         val cam = """{"result":{"device_type":"SMART.IPCAMERA","device_model":"C200","mgt_encrypt_schm":{"is_support_https":true}},"error_code":0}"""
-        val c = Discovery.parseDiscoveryReply(ByteArray(16) + cam.toByteArray(), "192.168.1.32")!!
+        val c = Discovery.parseDiscoveryReply(ByteArray(16) + cam.toByteArray(), "192.168.0.32")!!
         assertTrue(c.camera)
         assertTrue(!c.legacy)
         assertNull(c.loginVersion)

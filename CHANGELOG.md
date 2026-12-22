@@ -4,6 +4,22 @@ What changed in each TapoCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.16.0 (2026-12-22)
+
+Checked on a test phone (Galaxy S9, Android 16) against stand-in devices on a computer, updating from 0.15.0 with an account and devices saved. **No real Tapo device has been tested with TapoCtrl yet**, so the two points below that depend on how real firmware answers say so.
+
+### Added
+- **A temperature sensor's last 24 hours.** Tap a T310 or T315 under its hub to see temperature and humidity as two graphs, with the lowest and highest value and when they were measured. Tap a graph for the values at that moment. It is read from the sensor's own record (one value per quarter of an hour) through the hub; reading it changes nothing on the sensor or the hub. Not yet tried on a real hub.
+
+### Security
+- **TapoCtrl now checks that an answer really comes from your device.** Plugs, bulbs and hubs sign every answer with a key that only the device and TapoCtrl have for that session. TapoCtrl used to skip that signature; it now checks it before reading the answer, so an answer changed on the way, repeated from an earlier request or sent by something else on the network is thrown away and you see a message instead. This is the same check python-kasa (the library Home Assistant uses) has made since its version 0.13, which is where the exact rule comes from; if a real device of yours suddenly shows "The answer wasn't signed by this device", please report it with the model and firmware.
+
+### Fixed
+- Long explanations in information rows (for example the reason a device can't be reached, on its Device information page) are shown in full instead of being cut off after three lines.
+
+### Changed
+- Example addresses in the app and its documentation now use 192.168.0.x.
+
 ## v0.15.0 (2026-12-18)
 
 Checked on a test phone (Galaxy S9, Android 16) against stand-in devices on a computer, updating from 0.14.2 with an account and a camera saved. **No real Tapo camera has been tested.**
@@ -202,7 +218,7 @@ Built and checked by CI only: nothing in this release had been run on a phone wh
 
 ### New
 
-- **Scan a network range**, for when you aren't on Wi-Fi (for example away from home on mobile data with Tailscale). Type a range such as `192.168.1.0/24`; TapoCtrl remembers the last one. A VPN doesn't carry TP-Link's discovery broadcast, so TapoCtrl asks each address on its own: the discovery packet to UDP port 20002 and the same random handshake start as the normal scan, up to 48 addresses at a time, with longer timeouts than on Wi-Fi, a progress bar ("120 of 254 addresses asked") and a **Stop** button. Ranges are limited to private networks (10.x, 172.16–31.x, 192.168.x and the shared range 100.64–127.x) and at most a /22 (1022 addresses). It needs a route to that network through your VPN, such as a Tailscale subnet route; the screen says so. Tapping **Scan network** without Wi-Fi now opens this instead of only saying to connect to Wi-Fi. Like every scan, it only reads.
+- **Scan a network range**, for when you aren't on Wi-Fi (for example away from home on mobile data with Tailscale). Type a range such as `192.168.0.0/24`; TapoCtrl remembers the last one. A VPN doesn't carry TP-Link's discovery broadcast, so TapoCtrl asks each address on its own: the discovery packet to UDP port 20002 and the same random handshake start as the normal scan, up to 48 addresses at a time, with longer timeouts than on Wi-Fi, a progress bar ("120 of 254 addresses asked") and a **Stop** button. Ranges are limited to private networks (10.x, 172.16–31.x, 192.168.x and the shared range 100.64–127.x) and at most a /22 (1022 addresses). It needs a route to that network through your VPN, such as a Tailscale subnet route; the screen says so. Tapping **Scan network** without Wi-Fi now opens this instead of only saying to connect to Wi-Fi. Like every scan, it only reads.
 - **Adding by address works through Tailscale.** Nothing in adding a device or camera by its address needs Wi-Fi; with a VPN route to your home network it works from anywhere. The "No answer" message now asks whether the phone is on the device's network at home or through a VPN, instead of only "on the same Wi-Fi".
 - **The shared address range 100.64.0.0/10 counts as local.** It's the range carriers and Tailscale use and it's never routed on the internet, so TapoCtrl now accepts it alongside 10.x, 172.16–31.x, 192.168.x and 169.254.x. TP-Link's cloud and every public address are still refused before connecting.
 

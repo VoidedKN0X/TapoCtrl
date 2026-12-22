@@ -229,7 +229,8 @@ fun GroupRow(
                     subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = CtrlColors.Muted,
-                    maxLines = 3,
+                    // A row that only shows information says all of it; a row you can tap stays compact.
+                    maxLines = if (onClick == null) Int.MAX_VALUE else 6,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
