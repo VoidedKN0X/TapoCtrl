@@ -46,7 +46,7 @@ Code scanners flag a few places in `tapo/` as "weak cryptography". They are the 
 
 | Where | What the scanner sees | Why it is that way |
 | --- | --- | --- |
-| `KlapCrypto.kt` | AES-128-CBC | KLAP, the protocol of current plug, bulb and hub firmware: AES-128-CBC with a per-request IV from the session's sequence number, and every message carries a SHA-256 signature made with a session key, which the app checks before it decrypts. |
+| `KlapCrypto.kt` | AES-128-CBC | KLAP, the protocol of current plug, bulb and hub firmware: AES-128-CBC with a per-request IV from the session's sequence number. The keys come from a handshake in which both sides prove they know your account; each request carries a SHA-256 signature made with a session key, which the device checks. |
 | `PassthroughCrypto.kt` | RSA with PKCS#1 v1.5 padding (no OAEP) | securePassthrough, the protocol of older firmware: the device encrypts the session key to a throwaway RSA key the phone makes for that one handshake, with PKCS#1 v1.5. The key pair is never reused or stored. |
 | `CameraCrypto.kt`, `CameraStream.kt` | AES-128-CBC | The cameras' secure session (`encrypt_type 3`) and their encrypted video stream on port 8800. The control connection also runs inside HTTPS pinned to the certificate you confirmed. |
 | `Spake2p.kt` | AES in ECB mode | Not ECB encryption of data: the single AES block operation that AES-CCM (RFC 3610) is built from, for the cameras' newer TPAP login (SPAKE2+). Android has no AES-CCM of its own on every supported version. |
