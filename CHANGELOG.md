@@ -4,6 +4,16 @@ What changed in each TapoCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.16.1 (2026-12-23)
+
+Checked on a test phone (Galaxy S9, Android 16) with test builds of this version and stand-in devices: the update over 0.16.0 keeps the devices, the account and the PIN; a reset that was cut off right after confirming is finished at the next start, with everything gone and the lock off; a normal reset; opening a device with a tap and a long press. The network search itself was not started on the phone: that it stops is covered by the code and by automatic tests. The same goes for a reset where something can't be deleted.
+
+### Security
+- **"Forgot PIN?" can no longer be cut off halfway.** The app now first writes down that a reset was started, then starts again, deletes everything and takes the lock off as the very last step. If the app is closed, crashes or the phone goes off in between, the next start finishes the reset before anything is shown. Before, closing the app in the middle could leave your TP-Link account or devices on the phone. If something can not be deleted, the lock stays on and the app says so.
+
+### Fixed
+- **Adding a device:** the search on your network stops when you leave the app, not only when you leave the page. What it had found stays on the page.
+
 ## v0.16.0 (2026-12-22)
 
 Checked on a test phone (Galaxy S9, Android 16) against stand-in devices on a computer, updating from 0.15.0 with an account and devices saved. **No real Tapo device has been tested with TapoCtrl yet**, so the two points below that depend on how real firmware answers say so.

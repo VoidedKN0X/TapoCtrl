@@ -8,6 +8,7 @@
     <string name="app_lock_footer">TapoCtrl spricht nur mit Geräten in deinem Heimnetz. Es kontaktiert nie TP-Link oder einen anderen Server und hat keine Analysen und kein Tracking.</string>
     <string name="lock_prompt_subtitle">Deine Geräte</string>
     <string name="lock_forgot_body">Die PIN kann nicht wiederhergestellt werden. TapoCtrl vergisst die Hashes deines Tapo-Kontos und deine Geräteliste, setzt seine Einstellungen zurück und schaltet die App-Sperre aus. Deine Steckdosen und Lampen selbst werden nicht verändert. Wenn dein Smartphone eine Displaysperre hat, bestätigst du zuerst damit.</string>
+    <string name="lock_erase_failed">Die App-Sperre ist noch an: Etwas konnte nicht gelöscht werden. Versuche es erneut oder lösche den Speicher von TapoCtrl in den Android-Einstellungen.</string>
     <string name="lock_reset_prompt_title">App-Sperre von TapoCtrl zurücksetzen</string>
     <string name="lock_reset_prompt_subtitle">Bestätige mit der Displaysperre deines Smartphones, dass du es bist</string>
     <string name="lock_reset_prompt_failed">Die Displaysperre konnte nicht angezeigt werden</string>

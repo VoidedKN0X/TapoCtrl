@@ -8,6 +8,7 @@
     <string name="app_lock_footer">TapoCtrl communique uniquement avec les appareils de votre réseau domestique. Il ne contacte jamais TP-Link ni aucun autre serveur, et ne contient ni statistiques ni pistage.</string>
     <string name="lock_prompt_subtitle">Vos appareils</string>
     <string name="lock_forgot_body">Le code PIN ne peut pas être récupéré. TapoCtrl oubliera les hachages de votre compte Tapo et votre liste d\'appareils, réinitialisera ses paramètres et désactivera le verrouillage. Vos prises et ampoules elles-mêmes ne sont pas modifiées. Si votre téléphone a un verrouillage d\'écran, vous confirmerez d\'abord avec celui-ci.</string>
+    <string name="lock_erase_failed">Le verrouillage est toujours actif : un élément n\'a pas pu être supprimé. Réessayez, ou effacez le stockage de TapoCtrl dans les paramètres Android.</string>
     <string name="lock_reset_prompt_title">Réinitialiser le verrouillage de TapoCtrl</string>
     <string name="lock_reset_prompt_subtitle">Utilisez le verrouillage d\'écran de votre téléphone pour confirmer que c\'est bien vous</string>
     <string name="lock_reset_prompt_failed">Impossible d\'afficher le verrouillage d\'écran</string>

@@ -6,6 +6,7 @@
     <string name="app_lock_footer">TapoCtrl praat alleen met toestellen op je thuisnetwerk. Het neemt nooit contact op met TP-Link of een andere server, en heeft geen analytics of tracking.</string>
     <string name="lock_prompt_subtitle">Je toestellen</string>
     <string name="lock_forgot_body">De pincode kan niet worden teruggehaald. TapoCtrl vergeet de hashes van je Tapo-account en je lijst met toestellen, zet zijn instellingen terug en zet de app-vergrendeling uit. Je stekkers en lampen zelf veranderen niet. Als je telefoon een schermvergrendeling heeft, bevestig je eerst daarmee.</string>
+    <string name="lock_erase_failed">De app-vergrendeling staat nog aan: iets kon niet verwijderd worden. Probeer het opnieuw, of wis de opslag van TapoCtrl in de instellingen van Android.</string>
     <string name="lock_reset_prompt_title">App-vergrendeling van TapoCtrl terugzetten</string>
     <string name="lock_reset_prompt_subtitle">Gebruik de schermvergrendeling van je telefoon om te bevestigen dat jij het bent</string>
     <string name="lock_reset_prompt_failed">De schermvergrendeling kon niet getoond worden</string>

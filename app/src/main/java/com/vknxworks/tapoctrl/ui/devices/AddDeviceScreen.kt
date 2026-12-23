@@ -1,5 +1,6 @@
 package com.vknxworks.tapoctrl.ui.devices
 
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -185,6 +186,9 @@ fun AddDeviceScreen() {
         scanning = false
         scanned = true
     }
+
+    // Leaving the page or the app ends the search; what it found so far stays on the page.
+    LifecycleStartEffect(Unit) { onStopOrDispose { if (scanning) stopScan() } }
 
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar(stringResource(R.string.add_device))

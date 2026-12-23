@@ -6,6 +6,7 @@
     <string name="app_lock_footer">TapoCtrl only talks to devices on your home network. It never contacts TP-Link or any other server, and has no analytics or tracking.</string>
     <string name="lock_prompt_subtitle">Your devices</string>
     <string name="lock_forgot_body">The PIN can\'t be recovered. TapoCtrl will forget your Tapo account hashes and your device list, reset its settings and turn the app lock off. Your plugs and bulbs themselves aren\'t changed. If your phone has a screen lock, you\'ll confirm with it first.</string>
+    <string name="lock_erase_failed">The app lock is still on: something couldn\'t be deleted. Try again, or clear TapoCtrl\'s storage in Android\'s settings.</string>
     <string name="lock_reset_prompt_title">Reset TapoCtrl\'s app lock</string>
     <string name="lock_reset_prompt_subtitle">Use your phone\'s screen lock to confirm it\'s you</string>
     <string name="lock_reset_prompt_failed">Couldn\'t show the screen lock prompt</string>

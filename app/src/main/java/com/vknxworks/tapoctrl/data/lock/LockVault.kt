@@ -38,9 +38,10 @@ import javax.crypto.spec.SecretKeySpec
  *
  * Nothing here ever stores the PIN itself.
  */
-class LockVault(context: Context, private val aliasPrefix: String) {
-    private val appContext = context.applicationContext
-    private val prefs = appContext.getSharedPreferences("app_lock_vault", Context.MODE_PRIVATE)
+class LockVault(context: Context, private val aliasPrefix: String) : ResetNote {
+    // Not there yet while Android is still making the application (LockReset.finish).
+    private val appContext = context.applicationContext ?: context
+    private val prefs = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private val random = SecureRandom()
 
     private var _enabled by mutableStateOf(prefs.contains(K_PIN_WRAPPED))
@@ -50,6 +51,20 @@ class LockVault(context: Context, private val aliasPrefix: String) {
     private var _bio by mutableStateOf(prefs.contains(K_BIO_WRAPPED))
     /** Fingerprint unlock is set up. */
     val biometricEnabled: Boolean get() = _enabled && _bio
+
+    private var _reset by mutableStateOf(prefs.getString(K_RESET, null))
+    /** A reset ("Forgot PIN?") that started and didn't finish yet: nothing is shown until it has. */
+    override val unfinishedReset: String? get() = _reset
+
+    override fun startReset(what: String) {
+        if (!prefs.edit().putString(K_RESET, what).commit()) throw java.io.IOException("The reset couldn't be written down")
+        _reset = what
+    }
+
+    override fun cancelReset() {
+        prefs.edit().remove(K_RESET).commit()
+        _reset = null
+    }
 
     /** Number of digits in the PIN, so the lock screen can check it as soon as it's complete. */
     val pinLength: Int get() = prefs.getInt(K_PIN_LENGTH, 0)
@@ -241,13 +256,14 @@ class LockVault(context: Context, private val aliasPrefix: String) {
     }
 
     /** Turns the lock off and forgets every key. Decrypt what you need with [open] first. */
-    fun disable() {
+    override fun disable() {
         close()
         deleteKey(bioAlias)
         deleteKey(pepperAlias)
         prefs.edit().clear().commit()
         _enabled = false
         _bio = false
+        _reset = null
     }
 
     /** Encrypts [plain] with the vault key. Only while unlocked. */
@@ -324,6 +340,11 @@ class LockVault(context: Context, private val aliasPrefix: String) {
     private fun unb64(s: String): ByteArray = Base64.decode(s, Base64.NO_WRAP)
 
     companion object {
+        /** For [LockReset], which looks for an unfinished reset before anything else of the app exists. */
+        internal const val PREFS = "app_lock_vault"
+        internal const val K_RESET = "reset"
+        internal const val ALIAS = "tapoctrl"
+
         const val PIN_MIN = 6
         const val PIN_MAX = 12
         const val SEALED_PREFIX = "vault1:"

@@ -327,6 +327,11 @@ fun AppLockGate(content: @Composable () -> Unit) {
     val c = LocalContext.current.container
     val vault = c.vault
     val activity = LocalContext.current.findActivity()
+    // "Forgot PIN?" was confirmed: nothing to see while the app starts again.
+    if (vault.unfinishedReset != null) {
+        Box(Modifier.fillMaxSize())
+        return
+    }
     if (vault.enabled && !AppLock.unlocked) {
         // Locking as the app closes (Back on the first screen, swiped away) must not open anything on a window
         // that is going away: the app is locked all the same, and opens on the lock screen next time.
@@ -497,11 +502,11 @@ private fun PinLockScreen() {
                     val a = activity
                     if (!AppLock.screenLockSet(context)) {
                         // No screen lock on the phone to confirm with: reset as before.
-                        scope.launch { c.forgetEverything() }
+                        c.forgetEverything()
                     } else if (a != null && !a.isFinishing && !a.isDestroyed) {
                         // Only the phone's owner may reset it: confirm with the phone's own screen lock first.
                         AppLock.screenLockAuthenticate(a, onCancel = {}) { error ->
-                            if (error == null) scope.launch { c.forgetEverything() } else message = error
+                            if (error == null) c.forgetEverything() else message = error
                         }
                     }
                 }) { Text(stringResource(R.string.lock_forgot_confirm), color = CtrlColors.Error) }

@@ -5,8 +5,8 @@ import com.vknxworks.tapoctrl.data.AccountVault
 import com.vknxworks.tapoctrl.data.DeviceRepository
 import com.vknxworks.tapoctrl.data.crypto.DataKeyStore
 import com.vknxworks.tapoctrl.data.crypto.KeystoreWrapper
+import com.vknxworks.tapoctrl.data.lock.LockReset
 import com.vknxworks.tapoctrl.data.lock.LockVault
-import com.vknxworks.tapoctrl.data.settings.AppSettings
 import com.vknxworks.tapoctrl.data.settings.SettingsRepository
 import com.vknxworks.tapoctrl.ui.lock.AppLock
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -49,14 +49,9 @@ class AppContainer(val context: Context) {
     /**
      * "Forgot PIN?": the PIN can't be recovered, so TapoCtrl forgets your account hashes and your device list,
      * resets its settings and turns the lock off. Your devices themselves aren't changed.
+     * Started here, finished by the next start of the app ([LockReset]).
      */
-    suspend fun forgetEverything() {
-        account.clear()
-        devices.clearAll()
-        settings.update { AppSettings() }
-        vault.disable()
-        AppLock.markUnlocked()
-    }
+    fun forgetEverything() = LockReset.start(appScope, context, vault)
 
     fun onLocked() {
         vault.close()

@@ -443,15 +443,6 @@ class DeviceRepository(
         _states.update { it - id }
     }
 
-    suspend fun clearAll() {
-        // A list that couldn't even be opened goes too ("Forgot PIN?" deletes; nothing is set aside).
-        saved()
-        startEmpty(keep = false)
-        save { emptyList() }
-        _states.value = emptyMap()
-        resetSessions()
-    }
-
     /** Asks every device for its state at once. */
     suspend fun refreshAll() = coroutineScope {
         saved().map { d -> async { refresh(d.id) } }.awaitAll()
