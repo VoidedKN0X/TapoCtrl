@@ -189,7 +189,7 @@
     <string name="unreadable_retry">Try again</string>
     <string name="unreadable_start_empty">Start empty</string>
     <string name="unreadable_start_empty_title">Start with an empty device list?</string>
-    <string name="unreadable_start_empty_body">Only do this if trying again doesn\'t help. The list that can\'t be opened is kept aside on this phone, not deleted, but TapoCtrl won\'t show it. You can then add your devices again; your Tapo account and the devices themselves aren\'t changed.</string>
+    <string name="unreadable_start_empty_body">Only do this if trying again doesn\'t help. What can\'t be opened is kept on this phone, not deleted, and comes back by itself if the key ever works again. Without the key, no app update can open it. You can then add your devices again; your Tapo account and the devices themselves aren\'t changed.</string>
     <!-- Power strips, hubs, wall switches -->
     <string name="group_sockets">Sockets</string>
     <string name="sockets_footer">Each socket switches on its own. A tap sends the change for that socket only.</string>
@@ -372,4 +372,23 @@
     <string name="climate_no_data">The sensor has nothing recorded for the last 24 hours yet.</string>
     <string name="climate_chart_desc">%1$s over the last 24 hours: from %2$s to %3$s. Tap the graph for the value at a moment.</string>
     <string name="climate_footer">Read from the sensor\'s own record through the hub, on your network: one value every quarter of an hour. Reading it changes nothing on the sensor or the hub. Gaps are times the sensor recorded nothing.</string>
+    <string name="not_saved">Not saved yet: the phone\'s secure storage doesn\'t give the key. TapoCtrl keeps trying while it is open.</string>
+    <string name="start_empty_failed">That didn\'t work. Nothing was deleted. Try again later.</string>
+    <string name="lock_key_lost">Your PIN isn\'t wrong: this phone can\'t use the secure key behind it any more. That can happen after a phone update. Nothing was deleted.</string>
+    <string name="lock_key_lost_fingerprint">Unlock with your fingerprint, then choose a PIN again. It can be the same one.</string>
+    <string name="lock_key_lost_forgot">A later phone update may bring the key back. Without it, the only way in is \"Forgot PIN?\"; it says first what it erases.</string>
+    <string name="lock_key_lost_reset">You can reset the lock and keep your data.</string>
+    <string name="lock_key_still_lost">The key still can\'t be used.</string>
+    <string name="lock_lost_fingerprint_changed">A fingerprint was added or removed on this phone, so the fingerprint can\'t open the lock either.</string>
+    <string name="lock_lost_fingerprint_failed">Your fingerprint couldn\'t open the lock. Nothing was changed. Try again, or restart the phone first.</string>
+    <string name="lock_no_answer">The phone\'s secure storage didn\'t answer, so your PIN couldn\'t be checked. This doesn\'t count as a wrong try. Try again in a moment. If this keeps happening, restart the phone.</string>
+    <string name="lock_renew_intro">The fingerprint opened the lock and nothing was lost. Choose a PIN of at least %1$d digits; the same one as before is fine.</string>
+    <string name="lock_renew_intro_reset">Choose a PIN of at least %1$d digits; the same one as before is fine.</string>
+    <string name="lock_renew_title">Choose your PIN again</string>
+    <string name="lock_reset_keep">Reset the lock, keep your data</string>
+    <string name="lock_reset_keep_body">Everything TapoCtrl keeps stays. Only fingerprint unlock goes (turn it on again in Settings). You confirm with your phone\'s screen lock, then choose a new PIN.</string>
+    <string name="lock_reset_keep_confirm">Reset the lock</string>
+    <string name="lock_try_again">Try again</string>
+    <string name="lock_try_pin">Enter the PIN anyway</string>
+    <string name="account_unreadable">Your saved Tapo account can\'t be opened right now, for example after a phone update. TapoCtrl keeps trying. If this stays, enter the account again.</string>
 </resources>

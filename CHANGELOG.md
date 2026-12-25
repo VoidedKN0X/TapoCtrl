@@ -4,6 +4,19 @@ What changed in each TapoCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.16.2 (2026-12-25)
+
+Checked before this release was published, on a Samsung Galaxy S9 with a made-up account and made-up devices, and test builds shrunk like the released ones that can't use the network. The S9 has no separate security chip, so lost and busy keys, the fingerprint and the phone's screen lock were stand-ins. Tried: updating from 0.16.1 with a PIN on, closed by force at each step of the move to the new key; keys that are lost, busy and back again; entering the account again with a lost key, which failed on 0.16.1 and works now, also after a restart; a PIN whose key is lost, opened with the fingerprint and reset with the screen lock. Not tried: a phone that really lost its keys, and controlling real devices with this version.
+
+### Fixed
+- **Your PIN works again after a phone update that broke its key.** Some phones lose the key behind the PIN when the system is updated, and then refuse the right PIN. TapoCtrl now says so, and lets you in with your fingerprint or by resetting the lock with your phone's screen lock. What the app keeps stays.
+- **Your device list after a phone update.** Some phones lose the key that encrypts it when the system is updated. The key is now kept in a way that doesn't depend on the phone's separate security chip; a key that still works moves over by itself.
+- **Your Tapo account after a phone update.** It had a key of its own that some phones lose too, and then even entering the account again failed. Now it gets a key that doesn't depend on the separate security chip, by itself as long as the old one works. If the old key is lost, TapoCtrl says so and you can enter the account again.
+- **"Start empty" keeps what can't be opened, and brings it back** by itself if the key ever works again: the old devices then join the new ones, also a list that an earlier version set aside. What was encrypted only with a key that is really lost can't be recovered, also not by an app update.
+- **When the phone's secure storage is only busy for a moment,** the app tries again by itself. "Start empty" is only offered when the key is lost, or after trying again didn't help.
+- **Your device list is never saved unencrypted any more.** Earlier versions did that when there was no key. The app now says that a change isn't saved yet, and keeps trying.
+- **A save that can't be put in its place no longer removes the copy that was there.**
+
 ## v0.16.1 (2026-12-23)
 
 Checked on a test phone (Galaxy S9, Android 16) with test builds of this version and stand-in devices: the update over 0.16.0 keeps the devices, the account and the PIN; a reset that was cut off right after confirming is finished at the next start, with everything gone and the lock off; a normal reset; opening a device with a tap and a long press. The network search itself was not started on the phone: that it stops is covered by the code and by automatic tests. The same goes for a reset where something can't be deleted.

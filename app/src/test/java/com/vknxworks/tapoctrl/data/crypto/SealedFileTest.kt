@@ -119,39 +119,13 @@ class SealedFileTest {
     }
 
     @Test
-    fun discardSetsTheOldKeyFileAsideAndANewKeyIsMade() {
+    fun startingAgainKeepsTheOldKeyFileAndMakesANewKey() {
         val dir = tempDir()
-        val store = DataKeyStore(dir, FakeWrapper())
-        val first = store.get(create = true)!!
-        store.discard(keep = true)
-        assertFalse(File(dir, DataKeyStore.FILE).exists())
-        assertTrue(File(dir, DataKeyStore.FILE + ".unreadable").exists())
-        assertFalse(first.contentEquals(store.get(create = true)!!))
-    }
-
-    @Test
-    fun sealedTextOpensAgainAndOrdinaryTextIsToldApart() {
-        val plain = String(json, Charsets.UTF_8)
-        val sealed = SealedText.seal(key, plain)!!
-        assertTrue(SealedText.isSealed(sealed))
-        assertFalse(SealedText.isSealed(plain))
-        assertFalse(sealed.contains("192.168.0.20"))
-        assertTrue(plain == SealedText.open(key, sealed))
-        assertTrue("" == SealedText.open(key, SealedText.seal(key, "")!!))
-        // Two seals of the same text differ (a fresh IV each time) and both open.
-        val again = SealedText.seal(key, plain)!!
-        assertFalse(sealed == again)
-        assertTrue(plain == SealedText.open(key, again))
-    }
-
-    @Test
-    fun sealedTextWithTheWrongKeyOrDamageIsRefused() {
-        val sealed = SealedText.seal(key, "[]")!!
-        assertTrue(runCatching { SealedText.open(ByteArray(32), sealed) }.exceptionOrNull() is SealedDataException)
-        assertTrue(runCatching { SealedText.open(key, sealed.dropLast(4) + "AAAA") }.exceptionOrNull() is SealedDataException)
-        assertTrue(runCatching { SealedText.open(key, SealedText.PREFIX + "not base64 !") }.exceptionOrNull() is SealedDataException)
-        assertTrue(runCatching { SealedText.open(key, "[]") }.exceptionOrNull() is SealedDataException)
-        // A key that can't be used seals nothing: the caller keeps the ordinary text.
-        assertNull(SealedText.seal(ByteArray(5), "[]"))
+        val first = DataKeyStore(dir, FakeWrapper()).get(create = true)!!
+        val store = DataKeyStore(dir, FakeWrapper(secret = 9))
+        val new = store.startNew()!!
+        assertFalse(first.contentEquals(new))
+        assertTrue(dir.list()!!.any { it.startsWith(DataKeyStore.FILE + ".unreadable-") })
+        assertArrayEquals(new, DataKeyStore(dir, FakeWrapper(secret = 9)).get(create = false))
     }
 }

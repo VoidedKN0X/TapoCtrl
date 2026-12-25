@@ -169,7 +169,7 @@
     <string name="unreadable_retry">Opnieuw proberen</string>
     <string name="unreadable_start_empty">Leeg beginnen</string>
     <string name="unreadable_start_empty_title">Beginnen met een lege lijst?</string>
-    <string name="unreadable_start_empty_body">Doe dit alleen als opnieuw proberen niet helpt. De lijst die niet geopend kan worden, wordt op deze telefoon opzijgezet, niet verwijderd, maar TapoCtrl toont ze niet. Daarna kun je je toestellen opnieuw toevoegen; je Tapo-account en de toestellen zelf veranderen niet.</string>
+    <string name="unreadable_start_empty_body">Doe dit alleen als opnieuw proberen niet helpt. Wat niet open kan, blijft bewaard op deze telefoon, wordt niet verwijderd en komt vanzelf terug als de sleutel ooit weer werkt. Zonder de sleutel kan geen enkele app-update het openen. Daarna kun je je toestellen opnieuw toevoegen; je Tapo-account en de toestellen zelf veranderen niet.</string>
     <string name="group_sockets">Stopcontacten</string>
     <string name="sockets_footer">Elk stopcontact schakelt apart. Een tik stuurt de wijziging alleen voor dat stopcontact.</string>
     <string name="socket_n">Stopcontact %1$d</string>
@@ -411,4 +411,23 @@
     <string name="climate_no_data">De sensor heeft voor de laatste 24 uur nog niets bewaard.</string>
     <string name="climate_chart_desc">%1$s over de laatste 24 uur: van %2$s tot %3$s. Tik op de grafiek voor de waarde op een moment.</string>
     <string name="climate_footer">Gelezen uit het eigen geheugen van de sensor, via de hub, op je netwerk: één waarde per kwartier. Het lezen verandert niets aan de sensor of de hub. Gaten zijn momenten waarop de sensor niets heeft bewaard.</string>
+    <string name="not_saved">Nog niet bewaard: de beveiligde opslag van de telefoon geeft de sleutel niet. TapoCtrl blijft proberen zolang het open is.</string>
+    <string name="start_empty_failed">Dat is niet gelukt. Er is niets verwijderd. Probeer het later opnieuw.</string>
+    <string name="lock_key_lost">Je pincode is niet fout: deze telefoon kan de beveiligde sleutel erachter niet meer gebruiken. Dat kan gebeuren na een update van de telefoon. Er is niets verwijderd.</string>
+    <string name="lock_key_lost_fingerprint">Ontgrendel met je vingerafdruk en kies daarna opnieuw een pincode. Het mag dezelfde zijn.</string>
+    <string name="lock_key_lost_forgot">Een latere update van de telefoon kan de sleutel terugbrengen. Zonder de sleutel kom je er alleen in met \"Pincode vergeten?\"; daar staat eerst wat er gewist wordt.</string>
+    <string name="lock_key_lost_reset">Je kunt het slot opnieuw instellen en je gegevens houden.</string>
+    <string name="lock_key_still_lost">De sleutel is nog altijd niet bruikbaar.</string>
+    <string name="lock_lost_fingerprint_changed">Er is een vingerafdruk toegevoegd of verwijderd op deze telefoon, dus de vingerafdruk kan de vergrendeling ook niet openen.</string>
+    <string name="lock_lost_fingerprint_failed">Je vingerafdruk kon de vergrendeling niet openen. Er is niets veranderd. Probeer het opnieuw, of herstart eerst de telefoon.</string>
+    <string name="lock_no_answer">De beveiligde opslag van de telefoon antwoordde niet, dus je pincode kon niet worden gecontroleerd. Dit telt niet als een foute poging. Probeer het zo meteen opnieuw. Blijft dit gebeuren, start de telefoon dan opnieuw op.</string>
+    <string name="lock_renew_intro">De vingerafdruk heeft de vergrendeling geopend en er is niets verloren. Kies een pincode van minstens %1$d cijfers; dezelfde als voorheen mag.</string>
+    <string name="lock_renew_intro_reset">Kies een pincode van minstens %1$d cijfers; dezelfde als voorheen mag.</string>
+    <string name="lock_renew_title">Kies je pincode opnieuw</string>
+    <string name="lock_reset_keep">Slot opnieuw instellen, gegevens houden</string>
+    <string name="lock_reset_keep_body">Alles wat TapoCtrl bewaart, blijft. Alleen ontgrendelen met je vingerafdruk gaat uit (zet het weer aan in Instellingen). Je bevestigt met de schermvergrendeling van je telefoon en kiest daarna een nieuwe pincode.</string>
+    <string name="lock_reset_keep_confirm">Opnieuw instellen</string>
+    <string name="lock_try_again">Opnieuw proberen</string>
+    <string name="lock_try_pin">Toch de pincode invoeren</string>
+    <string name="account_unreadable">Je bewaarde Tapo-account kan nu niet geopend worden, bijvoorbeeld na een update van de telefoon. TapoCtrl blijft proberen. Blijft dit zo, voer het account dan opnieuw in.</string>
 </resources>

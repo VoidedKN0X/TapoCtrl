@@ -16,8 +16,7 @@ class SealedDataException(message: String, cause: Throwable? = null) : Exception
  *
  *     "TAPOCTRL-REST1" | IV (12) | ciphertext + tag (16)
  *
- * TapoCtrl seals the saved device list with it, as text inside its DataStore ([SealedText]); the file helpers
- * below are the Ctrl series' shared ones and also write the data key's own file ([DataKeyStore]).
+ * TapoCtrl seals the saved device list with it. These are the Ctrl series' shared file helpers.
  */
 object SealedFile {
     private val MAGIC = "TAPOCTRL-REST1".toByteArray(Charsets.US_ASCII)
@@ -89,12 +88,7 @@ object SealedFile {
      */
     fun writeAtomic(target: File, tmp: File, bytes: ByteArray) {
         writeSynced(tmp, bytes)
-        if (!tmp.renameTo(target)) {
-            // Only for a file system that can't rename over an existing file (Android's can). If the app
-            // dies between these two lines, [tmp] still holds the newest copy.
-            target.delete()
-            if (!tmp.renameTo(target)) throw IOException("can't replace ${target.name}")
-        }
+        if (!tmp.renameTo(target)) throw IOException("can't replace ${target.name}")
     }
 
     private fun writeSynced(file: File, bytes: ByteArray) {

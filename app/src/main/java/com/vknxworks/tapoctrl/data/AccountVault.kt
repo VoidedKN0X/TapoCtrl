@@ -1,9 +1,7 @@
 package com.vknxworks.tapoctrl.data
 
 import android.content.Context
-import android.content.pm.PackageManager
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
+import com.vknxworks.tapoctrl.data.crypto.KeystoreWrapper
 import com.vknxworks.tapoctrl.tapo.AccountParts
 import com.vknxworks.tapoctrl.tapo.AuthHash
 import com.vknxworks.tapoctrl.tapo.CameraSecret
@@ -12,11 +10,9 @@ import com.vknxworks.tapoctrl.tapo.KlapVersion
 import com.vknxworks.tapoctrl.tapo.LegacySecret
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import java.io.File
 import java.security.GeneralSecurityException
 import java.security.KeyStore
 import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
@@ -28,17 +24,20 @@ import javax.crypto.spec.GCMParameterSpec
  * - the password itself only if you turned on "Keep the password for older firmware" (login version 1 of that
  *   protocol sends the password itself and can't work without it).
  * The email is never stored. Everything is encrypted with an AES-256-GCM key that lives in the phone's Android
- * Keystore and can't be taken out of it; the decrypted values are dropped from memory when the app lock locks.
+ * Keystore and can't be taken out of it ([AccountFile]); the decrypted values are dropped from memory when the app lock locks.
  */
 class AccountVault(context: Context) {
-    private val file = File(context.noBackupFilesDir, "account.bin")
-    private val hasStrongBox = context.packageManager.hasSystemFeature(PackageManager.FEATURE_STRONGBOX_KEYSTORE)
+    private val file = AccountFile(context.noBackupFilesDir, KeystoreWrapper(ALIAS), OldKey)
     private var cache: Stored? = null
 
     private class Stored(val klap: List<AuthHash>, val camera: CameraSecret?, val legacy: LegacySecret?)
 
-    private val _saved = MutableStateFlow(file.exists())
+    private val _saved = MutableStateFlow(file.exists)
     val saved: StateFlow<Boolean> = _saved
+
+    private val _unreadable = MutableStateFlow(false)
+    /** There is a saved account and it couldn't be opened the last time; every use tries again. */
+    val unreadable: StateFlow<Boolean> = _unreadable
 
     private val _keepsPassword = MutableStateFlow(false)
     /** Whether the saved account includes the password itself (only after [load] or [save]). */
@@ -59,16 +58,15 @@ class AccountVault(context: Context) {
         val plain = hashes.first { it.version == KlapVersion.V2 }.hash + hashes.first { it.version == KlapVersion.V1 }.hash +
             camera.md5 + camera.sha256 + legacy.emailSha1 + legacy.passwordSha1 +
             byteArrayOf((pw.size ushr 8).toByte(), pw.size.toByte()) + pw
-        val cipher = Cipher.getInstance(TRANSFORM)
-        cipher.init(Cipher.ENCRYPT_MODE, key())
-        val blob = byteArrayOf(VERSION) + cipher.iv + cipher.doFinal(plain)
-        plain.fill(0)
-        pw.fill(0)
-        val tmp = File(file.parentFile, "account.tmp")
-        tmp.writeBytes(blob)
-        if (!tmp.renameTo(file)) throw GeneralSecurityException("Couldn't save")
+        try {
+            file.write(plain)
+        } finally {
+            plain.fill(0)
+            pw.fill(0)
+        }
         cache = Stored(hashes, camera, legacy)
         _saved.value = true
+        _unreadable.value = false
         _keepsPassword.value = keepPassword
         _complete.value = true
         true
@@ -79,19 +77,18 @@ class AccountVault(context: Context) {
     @Synchronized
     private fun load(): Stored? {
         cache?.let { return it }
-        if (!file.exists()) return null
-        return try {
-            val blob = file.readBytes()
-            if (blob.size < 1 + 12 + 48 + 16) return null
-            val version = blob[0]
-            if (version != VERSION_KLAP_ONLY && version != VERSION) return null
-            val cipher = Cipher.getInstance(TRANSFORM)
-            cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, blob, 1, 12))
-            val plain = cipher.doFinal(blob, 13, blob.size - 13)
+        if (!file.exists) return null
+        return open().also { _unreadable.value = it == null }
+    }
+
+    private fun open(): Stored? =
+        try {
+            val plain = file.read() ?: throw GeneralSecurityException("Can't open it now")
             val klap = listOf(AuthHash(KlapVersion.V2, plain.copyOfRange(0, 32)), AuthHash(KlapVersion.V1, plain.copyOfRange(32, 48)))
             var camera: CameraSecret? = null
             var legacy: LegacySecret? = null
-            if (version == VERSION && plain.size >= 48 + 16 + 32 + 20 + 20 + 2) {
+            // Before 0.6 there were only the two KLAP hashes.
+            if (plain.size >= 48 + 16 + 32 + 20 + 20 + 2) {
                 var at = 48
                 fun take(n: Int) = plain.copyOfRange(at, at + n).also { at += n }
                 camera = CameraSecret(take(16), take(32))
@@ -111,7 +108,6 @@ class AccountVault(context: Context) {
         } catch (e: Exception) {
             null
         }
-    }
 
     /** The saved KLAP hashes, v2 first; empty when none are saved or they can't be read. */
     fun hashes(): List<AuthHash> = load()?.klap ?: emptyList()
@@ -127,17 +123,14 @@ class AccountVault(context: Context) {
         load()
     }
 
-    /** Forgets the account: deletes the file and the Keystore key. */
+    /** Forgets the account: deletes the file and its Keystore key. */
     @Synchronized
     fun clear() {
         cache = null
-        file.delete()
+        file.clear()
         _keepsPassword.value = false
         _complete.value = true
-        try {
-            KeyStore.getInstance(KEYSTORE).apply { load(null) }.deleteEntry(ALIAS)
-        } catch (e: Exception) {
-        }
+        _unreadable.value = false
         _saved.value = false
     }
 
@@ -147,33 +140,22 @@ class AccountVault(context: Context) {
         cache = null
     }
 
-    private fun key(): SecretKey {
-        val ks = KeyStore.getInstance(KEYSTORE).apply { load(null) }
-        (ks.getEntry(ALIAS, null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }
-        // A new key goes into StrongBox (the phone's separate security chip) when there is one, otherwise into
-        // the regular hardware-backed Keystore. A key made earlier keeps working as it is.
-        fun make(strongBox: Boolean): SecretKey {
-            val gen = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, KEYSTORE)
-            gen.init(
-                KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-                    .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                    .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                    .setKeySize(256)
-                    .setRandomizedEncryptionRequired(true)
-                    .setIsStrongBoxBacked(strongBox)
-                    .build(),
-            )
-            return gen.generateKey()
-        }
-        return if (hasStrongBox) runCatching { make(true) }.getOrElse { make(false) } else make(false)
+    private companion object {
+        const val ALIAS = "tapoctrl_account"
     }
 
-    private companion object {
-        const val KEYSTORE = "AndroidKeyStore"
-        const val ALIAS = "tapoctrl_account"
-        const val TRANSFORM = "AES/GCM/NoPadding"
-        /** Before 0.6: only the two KLAP hashes. Still read. */
-        const val VERSION_KLAP_ONLY: Byte = 1
-        const val VERSION: Byte = 2
+    /** How versions up to 0.16.1 encrypted it: a version, the IV (12) and the rest, with the key [ALIAS]. */
+    private object OldKey : AccountFile.Old {
+        override fun open(blob: ByteArray): ByteArray {
+            if (blob.size < 1 + 12 + 48 + 16 || blob[0] !in 1..2) throw GeneralSecurityException("not an account")
+            val key = store().getKey(ALIAS, null) as? SecretKey ?: throw GeneralSecurityException("the key is gone")
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, blob, 1, 12))
+            return cipher.doFinal(blob, 13, blob.size - 13)
+        }
+
+        override fun dropKey() = store().deleteEntry(ALIAS)
+
+        private fun store() = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
     }
 }

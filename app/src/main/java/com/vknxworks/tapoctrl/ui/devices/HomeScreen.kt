@@ -95,10 +95,14 @@ fun HomeScreen() {
     val devices by c.devices.devices.collectAsStateWithLifecycle()
     val loaded by c.devices.loaded.collectAsStateWithLifecycle()
     val unreadable by c.devices.unreadable.collectAsStateWithLifecycle()
+    val mayStartEmpty by c.devices.mayStartEmpty.collectAsStateWithLifecycle()
+    val failed = stringResource(R.string.start_empty_failed)
+    val app = LocalContext.current.applicationContext
     var confirmStartEmpty by remember { mutableStateOf(false) }
     val states by c.devices.states.collectAsStateWithLifecycle()
     val settings by c.settings.settings.collectAsStateWithLifecycle()
     val accountSaved by c.account.saved.collectAsStateWithLifecycle()
+    val accountUnreadable by c.account.unreadable.collectAsStateWithLifecycle()
     var refreshing by remember { mutableStateOf(false) }
     var arranging by rememberSaveable { mutableStateOf(false) }
     var roomFilter by rememberSaveable { mutableStateOf<String?>(null) }
@@ -181,13 +185,13 @@ fun HomeScreen() {
                         actionLabel = stringResource(R.string.unreadable_retry),
                         onAction = { c.devices.retry() },
                     )
-                    TextButton(onClick = { confirmStartEmpty = true }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp)) {
+                    if (mayStartEmpty) TextButton(onClick = { confirmStartEmpty = true }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp)) {
                         Text(stringResource(R.string.unreadable_start_empty), color = CtrlColors.Muted)
                     }
                 }
             } else if (devices.isEmpty()) {
                 Column(Modifier.fillMaxSize()) {
-                    if (!accountSaved) AccountPrompt(Modifier.padding(horizontal = Gutter, vertical = 4.dp)) { nav.navigate(AccountRoute) }
+                    if (!accountSaved || accountUnreadable) AccountPrompt(accountUnreadable, Modifier.padding(horizontal = Gutter, vertical = 4.dp)) { nav.navigate(AccountRoute) }
                     MessageView(
                         Icons.Outlined.Lightbulb,
                         stringResource(R.string.empty_title),
@@ -216,8 +220,8 @@ fun HomeScreen() {
                             )
                         }
                     }
-                    if (!accountSaved) {
-                        item(span = { GridItemSpan(maxLineSpan) }) { AccountPrompt(Modifier) { nav.navigate(AccountRoute) } }
+                    if (!accountSaved || accountUnreadable) {
+                        item(span = { GridItemSpan(maxLineSpan) }) { AccountPrompt(accountUnreadable, Modifier) { nav.navigate(AccountRoute) } }
                     }
                     if (rooms.isNotEmpty() && !arranging) {
                         item(span = { GridItemSpan(maxLineSpan) }, key = "rooms") {
@@ -260,7 +264,7 @@ fun HomeScreen() {
     if (confirmStartEmpty) {
         StartEmptyDialog(onDismiss = { confirmStartEmpty = false }) {
             confirmStartEmpty = false
-            scope.launch { c.devices.startEmpty(keep = true) }
+            scope.launch { if (!c.devices.startEmpty()) android.widget.Toast.makeText(app, failed, android.widget.Toast.LENGTH_LONG).show() }
         }
     }
 }
@@ -277,11 +281,11 @@ private fun StartEmptyDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
 }
 
 @Composable
-private fun AccountPrompt(modifier: Modifier, onClick: () -> Unit) {
+private fun AccountPrompt(unreadable: Boolean, modifier: Modifier, onClick: () -> Unit) {
     // The button is the card's one control: the text alone read like a heading with nothing to tap.
     CtrlHeroCard(stringResource(R.string.account_title), modifier.fillMaxWidth()) {
         Text(stringResource(R.string.account_prompt_title), style = MaterialTheme.typography.titleLarge)
-        Text(stringResource(R.string.account_prompt_body), style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(if (unreadable) R.string.account_unreadable else R.string.account_prompt_body), style = MaterialTheme.typography.bodyMedium)
         CtrlButton(stringResource(R.string.account_prompt_action), onClick, icon = Icons.Outlined.Key)
     }
 }

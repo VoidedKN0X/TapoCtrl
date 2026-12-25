@@ -31,7 +31,9 @@ class AppContainer(val context: Context) {
     /** The key that encrypts the saved device list at rest; itself kept by the Android Keystore. */
     private val dataKey = DataKeyStore(context.filesDir, KeystoreWrapper("tapoctrl_data_at_rest"))
 
-    val devices = DeviceRepository(context, appScope, account, dataKey)
+    val devices = DeviceRepository(context, appScope, account, dataKey, onNotSaved = {
+        android.os.Handler(android.os.Looper.getMainLooper()).post { android.widget.Toast.makeText(context, com.vknxworks.tapoctrl.R.string.not_saved, android.widget.Toast.LENGTH_LONG).show() }
+    })
 
     init {
         AppLock.onLocked = { onLocked() }
@@ -45,6 +47,13 @@ class AppContainer(val context: Context) {
     fun disableLock() {
         vault.disable()
     }
+
+    /**
+     * The key behind the PIN can't be used any more and the fingerprint doesn't open the lock either. Unlike "Forgot
+     * PIN?" everything stays: nothing is encrypted with that key. The old lock stays until [pin] is saved, so cut off
+     * before that, this can be done again.
+     */
+    suspend fun replaceLostLock(pin: String): Unit = withContext(Dispatchers.Default) { vault.setUp(pin) }
 
     /**
      * "Forgot PIN?": the PIN can't be recovered, so TapoCtrl forgets your account hashes and your device list,

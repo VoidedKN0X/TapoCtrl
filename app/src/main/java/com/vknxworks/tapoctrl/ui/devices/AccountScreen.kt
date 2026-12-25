@@ -75,6 +75,7 @@ fun AccountScreen() {
     var busy by remember { mutableStateOf(false) }
     var confirmForget by remember { mutableStateOf(false) }
     val keeps by c.account.keepsPassword.collectAsStateWithLifecycle()
+    val unreadable by c.account.unreadable.collectAsStateWithLifecycle()
     val complete by c.account.complete.collectAsStateWithLifecycle()
     var keepPassword by remember { mutableStateOf(false) }
     // Read once off the main thread, so the page knows whether the saved account keeps the password.
@@ -103,7 +104,9 @@ fun AccountScreen() {
                     )
                 }
             }
-            if (saved && !complete) {
+            if (saved && unreadable) {
+                WarningCard(stringResource(R.string.account_unreadable), Icons.Outlined.Key, Modifier.padding(horizontal = Gutter, vertical = 6.dp))
+            } else if (saved && !complete) {
                 WarningCard(stringResource(R.string.account_incomplete), Icons.Outlined.Key, Modifier.padding(horizontal = Gutter, vertical = 6.dp))
             }
             Column(Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
