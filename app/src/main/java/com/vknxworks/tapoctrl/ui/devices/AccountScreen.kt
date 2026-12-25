@@ -191,8 +191,8 @@ fun AccountScreen() {
             onDismiss = { confirmForget = false },
         ) {
             confirmForget = false
-            c.account.clear()
-            c.devices.resetSessions()
+            if (c.account.clear()) c.devices.resetSessions()
+            else android.widget.Toast.makeText(context, R.string.account_not_forgotten, android.widget.Toast.LENGTH_LONG).show()
         }
     }
 }

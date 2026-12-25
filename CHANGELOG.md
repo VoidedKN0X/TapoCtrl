@@ -4,6 +4,17 @@ What changed in each TapoCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.16.3 (2026-12-25)
+
+Checked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones and a made-up account and devices, without internet and without a crash: updating from 0.16.2 with the app lock on, where the account and the devices stayed; forgetting the account, which was gone from the phone after that; turning the lock off and on again; damaged settings, which 0.16.2 silently replaced by the standard ones and this version says and keeps, with "Try again" and "Start over"; a damaged lock file, where the PIN still worked; a device list that can't be opened, where an export says why and writes nothing into the file; and "Forgot PIN?" to the end. **With test commands instead of taps:** saving the made-up account and devices, and damaging the key and files. **Known:** when an export isn't possible, the empty file that Android made stays; you can delete it. **Only read in the code:** what importing says then. **Only in automatic tests:** a full storage, a lock that can't be turned off or reset because nothing can be saved, and both lock files damaged. **Not tried:** a real plug or camera, and a real fingerprint.
+
+### Fixed
+- **Settings that can't be read are no longer taken for the standard ones.** TapoCtrl says so and lets you try again or start over. Until then TapoCtrl hides itself in screenshots and recent apps, and nothing is written over the damaged file.
+- **A damaged lock file no longer turns the app lock off.** TapoCtrl keeps a second copy, and your PIN is checked with that. If both can't be read, the app stays locked.
+- An account you forget only counts as forgotten when it is gone from the phone; when that fails, TapoCtrl says so.
+- Turning the app lock off only counts once that is saved. When it can't be, the lock stays on, your PIN keeps working and TapoCtrl says so.
+- **A settings file is never saved without your devices.** While the device list couldn't be opened, TapoCtrl exported a file without them and called it saved. It now says that it isn't possible. Importing one then changes nothing, and says so too.
+
 ## v0.16.2 (2026-12-25)
 
 Checked before this release was published, on a Samsung Galaxy S9 with a made-up account and made-up devices, and test builds shrunk like the released ones that can't use the network. The S9 has no separate security chip, so lost and busy keys, the fingerprint and the phone's screen lock were stand-ins. Tried: updating from 0.16.1 with a PIN on, closed by force at each step of the move to the new key; keys that are lost, busy and back again; entering the account again with a lost key, which failed on 0.16.1 and works now, also after a restart; a PIN whose key is lost, opened with the fingerprint and reset with the screen lock. Not tried: a phone that really lost its keys, and controlling real devices with this version.

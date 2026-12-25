@@ -335,6 +335,7 @@
     <string name="lock_pin_too_easy">Trop facile à deviner. Choisissez un code PIN moins évident.</string>
     <string name="lock_pin_mismatch">Les codes PIN ne correspondent pas. Recommencez.</string>
     <string name="lock_save_failed">Impossible d\'enregistrer le code PIN. Réessayez.</string>
+    <string name="lock_off_failed">Le verrouillage n\'a pas pu être désactivé et reste actif. Réessayez.</string>
     <string name="lock_ok">OK</string>
     <string name="lock_next">Suivant</string>
     <string name="lock_done">Terminé</string>
@@ -445,7 +446,7 @@
     <string name="climate_no_data">Le capteur n\'a encore rien enregistré pour les dernières 24 heures.</string>
     <string name="climate_chart_desc">%1$s sur les dernières 24 heures : de %2$s à %3$s. Touchez le graphique pour la valeur à un moment donné.</string>
     <string name="climate_footer">Lu dans la mémoire du capteur, via le hub, sur votre réseau : une valeur par quart d\'heure. La lecture ne change rien sur le capteur ni sur le hub. Les trous sont des moments où le capteur n\'a rien enregistré.</string>
-    <string name="not_saved">Pas encore enregistré : le stockage sécurisé du téléphone ne donne pas la clé. TapoCtrl continue d\'essayer tant qu\'il est ouvert.</string>
+    <string name="not_saved">Pas encore enregistré : le stockage du téléphone est plein, ou son stockage sécurisé ne donne pas la clé. TapoCtrl continue d\'essayer tant qu\'il fonctionne ; d\'ici là, la modification n\'est qu\'en mémoire.</string>
     <string name="start_empty_failed">Cela n\'a pas fonctionné. Rien n\'a été supprimé. Réessayez plus tard.</string>
     <string name="lock_key_lost">Votre code n\'est pas faux : ce téléphone ne peut plus utiliser la clé sécurisée qui se trouve derrière. Cela peut arriver après une mise à jour du téléphone. Rien n\'a été supprimé.</string>
     <string name="lock_key_lost_fingerprint">Déverrouillez avec votre empreinte, puis choisissez à nouveau un code PIN. Il peut être le même.</string>
@@ -464,4 +465,16 @@
     <string name="lock_try_again">Réessayer</string>
     <string name="lock_try_pin">Saisir quand même le code PIN</string>
     <string name="account_unreadable">Votre compte Tapo enregistré ne peut pas être ouvert pour le moment, par exemple après une mise à jour du téléphone. TapoCtrl continue d\'essayer. Si cela persiste, saisissez à nouveau le compte.</string>
+    <string name="settings_file_unreadable">Impossible pour le moment : vos réglages ne peuvent pas être lus. Rouvrez l\'app pour réessayer ou recommencer.</string>
+    <string name="settings_file_no_devices">Impossible pour l\'instant : votre liste d\'appareils ne peut pas être ouverte. Ouvrez Appareils pour réessayer ou repartir de zéro.</string>
+    <string name="settings_unreadable">Vos réglages ne peuvent pas être lus</string>
+    <string name="settings_unreadable_body">Le fichier de vos réglages est endommagé ou vide. Rien n\'a été modifié. Tant qu\'il ne peut pas être lu, les réglages par défaut s\'appliquent, avec tout ce qui masque ou protège activé, et les changements de réglages ne sont pas enregistrés.</string>
+    <string name="settings_unreadable_try_again">Réessayer</string>
+    <string name="settings_unreadable_start_over">Recommencer</string>
+    <string name="settings_unreadable_still">Les réglages ne peuvent toujours pas être lus.</string>
+    <string name="settings_unreadable_sure">Recommencer avec les réglages par défaut ?</string>
+    <string name="settings_unreadable_sure_body">Vous devrez refaire vos propres réglages. Les options comme « Masquer dans les captures d\'écran » seront désactivées. Le fichier endommagé est conservé.</string>
+    <string name="settings_unreadable_back">Retour</string>
+    <string name="settings_unreadable_failed">Cela n\'a pas fonctionné.</string>
+    <string name="account_not_forgotten">Le compte n\'a pas pu être supprimé de ce téléphone : il est toujours enregistré. Réessayez.</string>
 </resources>

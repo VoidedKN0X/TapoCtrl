@@ -89,4 +89,19 @@ class AccountFileTest {
         assertEquals(emptySet<String>(), files())
         assertTrue(phone.keys.isEmpty() && !old.there)
     }
+
+    /** Still on the phone: it isn't forgotten, and its key isn't thrown away either. */
+    @Test fun anAccountThatCantBeDeletedStaysWithItsKey() {
+        start().write(account)
+        dir.setWritable(false)
+        try {
+            assertTrue("this folder can still be written to", runCatching { File(dir, "try").writeText("x") }.isFailure)
+            assertFalse(start().clear())
+        } finally {
+            dir.setWritable(true)
+        }
+        assertArrayEquals(account, start().read())
+        assertTrue(start().clear())
+        assertNull(start().read())
+    }
 }

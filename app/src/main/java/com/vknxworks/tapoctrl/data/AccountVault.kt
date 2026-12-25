@@ -123,15 +123,16 @@ class AccountVault(context: Context) {
         load()
     }
 
-    /** Forgets the account: deletes the file and its Keystore key. */
+    /** Forgets the account: deletes the file and its Keystore key. False when it is still on the phone: nothing changes then. */
     @Synchronized
-    fun clear() {
+    fun clear(): Boolean {
+        if (!file.clear()) return false
         cache = null
-        file.clear()
         _keepsPassword.value = false
         _complete.value = true
         _unreadable.value = false
         _saved.value = false
+        return true
     }
 
     /** Drops the decrypted hashes from memory (when the app lock locks). */

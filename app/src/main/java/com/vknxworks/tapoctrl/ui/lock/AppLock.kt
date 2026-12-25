@@ -707,7 +707,7 @@ private fun PinSetupScreen(
     fun finish(newPin: String) {
         busy = true
         scope.launch {
-            runCatching { onDone(newPin) }.onFailure { busy = false; wrong(context.getString(R.string.lock_save_failed)) }
+            runCatching { onDone(newPin) }.onFailure { busy = false; wrong(context.getString(if (verifyOnly) R.string.lock_off_failed else R.string.lock_save_failed)) }
         }
     }
 

@@ -88,12 +88,12 @@ object LockReset {
     /** First thing in every start (from the application's `attachBaseContext`): finishes a reset that was started. */
     fun finish(context: Context) {
         val notices = context.getSharedPreferences(NOTICE_PREFS, Context.MODE_PRIVATE)
-        if (context.getSharedPreferences(LockVault.PREFS, Context.MODE_PRIVATE).contains(LockVault.K_RESET)) {
+        if (LockVault.saved(context).contains(LockVault.K_RESET)) {
             finished = finish(
                 LockVault(context, LockVault.ALIAS),
                 erase = {
                     val outside = runCatching { (context.getExternalFilesDirs(null) + context.externalCacheDirs).filterNotNull() }.getOrDefault(emptyList())
-                    erase(listOf(context.dataDir) + outside, keep = setOf("lib", "shared_prefs/${LockVault.PREFS}.xml"))
+                    erase(listOf(context.dataDir) + outside, keep = setOf("lib") + TwicePrefs.places(LockVault.PREFS))
                 },
                 notSignedOut = { notices.edit().putBoolean(NOTICE, true).commit() },
             )

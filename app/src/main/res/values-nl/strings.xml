@@ -301,6 +301,7 @@
     <string name="lock_pin_too_easy">Te makkelijk te raden. Kies een minder voor de hand liggende pincode.</string>
     <string name="lock_pin_mismatch">De pincodes kwamen niet overeen. Begin opnieuw.</string>
     <string name="lock_save_failed">De pincode kon niet worden opgeslagen. Probeer opnieuw.</string>
+    <string name="lock_off_failed">De vergrendeling kon niet worden uitgezet en staat nog aan. Probeer het opnieuw.</string>
     <string name="lock_ok">OK</string>
     <string name="lock_next">Volgende</string>
     <string name="lock_done">Klaar</string>
@@ -411,7 +412,7 @@
     <string name="climate_no_data">De sensor heeft voor de laatste 24 uur nog niets bewaard.</string>
     <string name="climate_chart_desc">%1$s over de laatste 24 uur: van %2$s tot %3$s. Tik op de grafiek voor de waarde op een moment.</string>
     <string name="climate_footer">Gelezen uit het eigen geheugen van de sensor, via de hub, op je netwerk: één waarde per kwartier. Het lezen verandert niets aan de sensor of de hub. Gaten zijn momenten waarop de sensor niets heeft bewaard.</string>
-    <string name="not_saved">Nog niet bewaard: de beveiligde opslag van de telefoon geeft de sleutel niet. TapoCtrl blijft proberen zolang het open is.</string>
+    <string name="not_saved">Nog niet bewaard: de opslag van de telefoon is vol, of de beveiligde opslag geeft de sleutel niet. TapoCtrl blijft proberen zolang het draait; tot dan staat de wijziging alleen in het geheugen.</string>
     <string name="start_empty_failed">Dat is niet gelukt. Er is niets verwijderd. Probeer het later opnieuw.</string>
     <string name="lock_key_lost">Je pincode is niet fout: deze telefoon kan de beveiligde sleutel erachter niet meer gebruiken. Dat kan gebeuren na een update van de telefoon. Er is niets verwijderd.</string>
     <string name="lock_key_lost_fingerprint">Ontgrendel met je vingerafdruk en kies daarna opnieuw een pincode. Het mag dezelfde zijn.</string>
@@ -430,4 +431,16 @@
     <string name="lock_try_again">Opnieuw proberen</string>
     <string name="lock_try_pin">Toch de pincode invoeren</string>
     <string name="account_unreadable">Je bewaarde Tapo-account kan nu niet geopend worden, bijvoorbeeld na een update van de telefoon. TapoCtrl blijft proberen. Blijft dit zo, voer het account dan opnieuw in.</string>
+    <string name="settings_file_unreadable">Kan nu niet: je instellingen kunnen niet gelezen worden. Open de app opnieuw om het nog eens te proberen of opnieuw te beginnen.</string>
+    <string name="settings_file_no_devices">Kan nu niet: je lijst met toestellen kan niet geopend worden. Open Toestellen om het opnieuw te proberen of leeg te beginnen.</string>
+    <string name="settings_unreadable">Je instellingen kunnen niet gelezen worden</string>
+    <string name="settings_unreadable_body">Het bestand met je instellingen is beschadigd of leeg. Er is niets gewijzigd. Zolang het niet gelezen kan worden, gelden de standaardinstellingen, met alles wat iets verbergt of beschermt ingeschakeld, en worden wijzigingen van instellingen niet bewaard.</string>
+    <string name="settings_unreadable_try_again">Opnieuw proberen</string>
+    <string name="settings_unreadable_start_over">Opnieuw beginnen</string>
+    <string name="settings_unreadable_still">De instellingen kunnen nog steeds niet gelezen worden.</string>
+    <string name="settings_unreadable_sure">Opnieuw beginnen met de standaardinstellingen?</string>
+    <string name="settings_unreadable_sure_body">Je moet je eigen instellingen opnieuw maken. Opties zoals \"Verbergen in screenshots\" staan dan uit. Het beschadigde bestand wordt bewaard.</string>
+    <string name="settings_unreadable_back">Terug</string>
+    <string name="settings_unreadable_failed">Dat is niet gelukt.</string>
+    <string name="account_not_forgotten">Het account kon niet van deze telefoon verwijderd worden en is dus nog bewaard. Probeer het opnieuw.</string>
 </resources>

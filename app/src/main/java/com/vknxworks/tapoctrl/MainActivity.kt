@@ -1,5 +1,7 @@
 package com.vknxworks.tapoctrl
 
+import com.vknxworks.tapoctrl.ui.lock.AppLock
+import com.vknxworks.tapoctrl.ui.components.SettingsNotice
 import com.vknxworks.tapoctrl.ui.theme.PulseStatusBarHost
 import com.vknxworks.tapoctrl.ui.theme.LocalCtrlColors
 import android.os.Bundle
@@ -28,7 +30,12 @@ class MainActivity : ComponentActivity() {
         // Release builds keep the normal autofill behaviour.
         if (BuildConfig.DEBUG) window.decorView.importantForAutofill = android.view.View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
         enableEdgeToEdge()
-        setContent { CtrlWindow(this) { AppRoot() } }
+        setContent {
+            CtrlWindow(this) {
+                AppRoot()
+                if (AppLock.request == null) SettingsNotice(container.settings.safe)
+            }
+        }
     }
 }
 

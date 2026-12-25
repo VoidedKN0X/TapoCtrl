@@ -49,8 +49,14 @@ fun SettingsFileGroup(settings: AppSettings) {
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
+            val own = c.settings.known()
+            val devices = c.devices.known()
+            if (own == null || devices == null) {
+                Toast.makeText(context, if (own == null) R.string.settings_file_unreadable else R.string.settings_file_no_devices, Toast.LENGTH_LONG).show()
+                return@launch
+            }
             val ok = runCatching {
-                val text = SettingsFile.export(c.settings.settings.value, c.devices.devices.value, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
+                val text = SettingsFile.export(own, devices, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
                 withContext(Dispatchers.IO) {
                     context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray()) } ?: throw IOException("no stream")
                 }
@@ -77,7 +83,7 @@ fun SettingsFileGroup(settings: AppSettings) {
                     } ?: throw IOException("no stream")
                 }
                 SettingsFile.parse(text)
-            }.onSuccess { pending = it }.onFailure { e ->
+            }.onSuccess { if (c.settings.safe.unreadable.value) Toast.makeText(context, R.string.settings_file_unreadable, Toast.LENGTH_LONG).show() else pending = it }.onFailure { e ->
                 val msg = if (e is SettingsFileException && e.newer) R.string.settings_file_too_new else R.string.settings_file_not_valid
                 Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
             }
@@ -128,9 +134,17 @@ fun SettingsFileGroup(settings: AppSettings) {
                     TextButton(onClick = {
                         pending = null
                         c.appScope.launch {
-                            c.settings.update { SettingsFile.applied(f, it) }
-                            if (!f.devices.isNullOrEmpty()) {
-                                c.devices.importDevices { list -> SettingsFile.merge(f, list) { java.util.UUID.randomUUID().toString() }.list }
+                            if (!f.devices.isNullOrEmpty() && c.devices.known() == null) {
+                                Toast.makeText(context, R.string.settings_file_no_devices, Toast.LENGTH_LONG).show()
+                                return@launch
+                            }
+                            if (!c.settings.update { SettingsFile.applied(f, it) }) {
+                                Toast.makeText(context, R.string.settings_unreadable_failed, Toast.LENGTH_LONG).show()
+                                return@launch
+                            }
+                            if (!f.devices.isNullOrEmpty() && !c.devices.importDevices { list -> SettingsFile.merge(f, list) { java.util.UUID.randomUUID().toString() }.list }) {
+                                Toast.makeText(context, R.string.settings_file_no_devices, Toast.LENGTH_LONG).show()
+                                return@launch
                             }
                             Toast.makeText(context, R.string.settings_file_imported, Toast.LENGTH_SHORT).show()
                         }

@@ -48,12 +48,16 @@ class AccountFile(private val dir: File, private val wrapper: KeyWrapper, privat
         before?.let { runCatching { wrapper.drop(it) } }
     }
 
-    fun clear() {
+    /** False when the account is still on the phone; its key stays then too. */
+    fun clear(): Boolean {
         val sealed = runCatching { file.readBytes() }.getOrNull()
+        // The new one first: while it is there, the older one doesn't count.
         file.delete()
         tmp.delete()
+        if (file.exists() || tmp.exists()) return false
         dropOld()
         sealed?.let { runCatching { wrapper.drop(it) } }
+        return !oldFile.exists()
     }
 
     private fun dropOld() {

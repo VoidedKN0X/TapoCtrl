@@ -52,6 +52,9 @@ import kotlinx.serialization.json.put
 import java.io.IOException
 import java.util.UUID
 
+/** How long a change that can't be saved is tried again: for a day, as long as the app runs. */
+internal val KEEP_TRYING: List<Long> = listOf(300L, 1_000L, 4_000L, 15_000L, 60_000L) + List(288) { 300_000L }
+
 private val Context.deviceStore by preferencesDataStore(name = "devices")
 /** Where the list was up to 0.16.1, and one that was set aside then ([DeviceListFile.moveIn]). */
 private val DEVICES = stringPreferencesKey("devices_json")
@@ -141,7 +144,7 @@ class DeviceRepository(
     private val _devices = MutableStateFlow<List<SavedDevice>>(emptyList())
     val devices: StateFlow<List<SavedDevice>> = _devices
 
-    private val kept = Kept(DeviceListFile.of(context.filesDir, keys), emptyList(), keys, scope, onChange = { _devices.value = it }, onNotSaved = onNotSaved)
+    private val kept = Kept(DeviceListFile.of(context.filesDir, keys), emptyList(), keys, scope, onChange = { _devices.value = it }, onNotSaved = onNotSaved, retries = KEEP_TRYING)
 
     /** False until the saved list was read (the key that opens it is asked from the secure hardware first). */
     val loaded: StateFlow<Boolean> = kept.ready
@@ -176,6 +179,9 @@ class DeviceRepository(
         kept.ready.first { it }
         return _devices.value
     }
+
+    /** The saved list once it was read, or null while it can't be opened: for a file that would look whole without it. */
+    suspend fun known(): List<SavedDevice>? = saved().takeIf { !unreadable.value }
 
     /** Tries to open the saved list again, after [unreadable]. */
     fun retry() = kept.retry()
@@ -223,9 +229,7 @@ class DeviceRepository(
         _states.update { m -> m.mapValues { it.value.copy(error = null) } }
     }
 
-    private suspend fun save(transform: (List<SavedDevice>) -> List<SavedDevice>) {
-        kept.change(transform = transform)
-    }
+    private suspend fun save(transform: (List<SavedDevice>) -> List<SavedDevice>): Boolean = kept.change(transform = transform)
 
     private fun setState(id: String, f: (DeviceState) -> DeviceState) {
         _states.update { it + (id to f(it[id] ?: DeviceState())) }
@@ -595,10 +599,8 @@ class DeviceRepository(
         save { list -> list.map { if (it.id == id) it.copy(room = clean) else it } }
     }
 
-    /** Settings > Import settings: the device list merged with a settings file's devices (see SettingsFile.merge). */
-    suspend fun importDevices(transform: (List<SavedDevice>) -> List<SavedDevice>) {
-        save(transform)
-    }
+    /** Settings > Import settings: the device list merged with a settings file's devices (see SettingsFile.merge). False: nothing changed. */
+    suspend fun importDevices(transform: (List<SavedDevice>) -> List<SavedDevice>): Boolean = save(transform)
 
     /** Moves a device one place up ([by] < 0) or down in your own order. Only on this phone. */
     suspend fun move(id: String, by: Int) {
