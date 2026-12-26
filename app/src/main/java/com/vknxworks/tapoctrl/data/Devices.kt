@@ -114,6 +114,9 @@ data class DeviceState(
     val legacyProtocol: Boolean = false,
 )
 
+/** Whether the device refused the saved account, or is blocked after wrong sign-ins. */
+internal fun refusedSignIn(e: TapoException?): Boolean = e is TapoException.WrongAccount || e is TapoException.Locked
+
 sealed interface AddResult {
     data class Added(val device: SavedDevice) : AddResult
     data object AlreadyAdded : AddResult
@@ -332,9 +335,12 @@ class DeviceRepository(
         _states.update { it - id }
     }
 
-    /** Asks every device for its state at once. */
-    suspend fun refreshAll() = coroutineScope {
-        saved().map { d -> async { refresh(d.id) } }.awaitAll()
+    /**
+     * Asks every device for its state at once. [byItself]: not after a tap; then a device that refused the account is left
+     * alone, because a camera blocks after some wrong sign-ins. Pulling down, saving the account and a new start ask again.
+     */
+    suspend fun refreshAll(byItself: Boolean = false) = coroutineScope {
+        saved().filterNot { byItself && refusedSignIn(_states.value[it.id]?.error) }.map { d -> async { refresh(d.id) } }.awaitAll()
     }
 
     suspend fun refresh(id: String) {
@@ -615,14 +621,15 @@ class DeviceRepository(
     suspend fun refreshEnergy(id: String) {
         val d = current(id) ?: return
         val c = client(d.ip) ?: return
-        if (_states.value[id]?.energySupported == false) return
+        if (_states.value[id]?.energySupported == false || refusedSignIn(_states.value[id]?.error)) return
         try {
             val usage = DeviceReads.energy(c)
             setState(id) { it.copy(energy = usage, energySupported = true) }
         } catch (e: TapoException.DeviceError) {
             setState(id) { it.copy(energySupported = false) }
         } catch (e: TapoException) {
-            // Unreachable for now; try again next time.
+            // Unreachable for now; try again next time. A refused account isn't sent again by itself.
+            if (refusedSignIn(e)) setState(id) { it.copy(error = e) }
         }
     }
 

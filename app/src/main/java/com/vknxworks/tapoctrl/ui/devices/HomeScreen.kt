@@ -112,7 +112,7 @@ fun HomeScreen() {
     val shown = remember(devices, room) { devices.filter { room == null || it.room == room } }
 
     LifecycleResumeEffect(Unit) {
-        val job = scope.launch { c.devices.refreshAll() }
+        val job = scope.launch { c.devices.refreshAll(byItself = true) }
         onPauseOrDispose { job.cancel() }
     }
 
