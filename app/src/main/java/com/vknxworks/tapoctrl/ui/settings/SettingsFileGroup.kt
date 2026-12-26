@@ -52,6 +52,7 @@ fun SettingsFileGroup(settings: AppSettings) {
             val own = c.settings.known()
             val devices = c.devices.known()
             if (own == null || devices == null) {
+                withContext(Dispatchers.IO) { com.vknxworks.tapoctrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
                 Toast.makeText(context, if (own == null) R.string.settings_file_unreadable else R.string.settings_file_no_devices, Toast.LENGTH_LONG).show()
                 return@launch
             }
