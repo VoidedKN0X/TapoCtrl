@@ -6,7 +6,7 @@
     <string name="app_lock_footer">TapoCtrl praat alleen met toestellen op je thuisnetwerk. Het neemt nooit contact op met TP-Link of een andere server, en heeft geen analytics of tracking.</string>
     <string name="lock_prompt_subtitle">Je toestellen</string>
     <string name="lock_forgot_body">De pincode kan niet worden teruggehaald. TapoCtrl vergeet de hashes van je Tapo-account en je lijst met toestellen, zet zijn instellingen terug en zet de app-vergrendeling uit. Je stekkers en lampen zelf veranderen niet. Als je telefoon een schermvergrendeling heeft, bevestig je eerst daarmee.</string>
-    <string name="lock_erase_failed">De app-vergrendeling staat nog aan: iets kon niet verwijderd worden. Probeer het opnieuw, of wis de opslag van TapoCtrl in de instellingen van Android.</string>
+    <string name="lock_erase_failed">De vergrendeling staat nog aan: niet alles is gewist. Probeer opnieuw.</string>
     <string name="lock_reset_prompt_title">App-vergrendeling van TapoCtrl terugzetten</string>
     <string name="lock_reset_prompt_subtitle">Gebruik de schermvergrendeling van je telefoon om te bevestigen dat jij het bent</string>
     <string name="lock_reset_prompt_failed">De schermvergrendeling kon niet getoond worden</string>
@@ -300,6 +300,7 @@
     <string name="lock_repeat_pin">Geef dezelfde pincode nog eens in</string>
     <string name="lock_pin_too_easy">Te makkelijk te raden. Kies een minder voor de hand liggende pincode.</string>
     <string name="lock_pin_mismatch">De pincodes kwamen niet overeen. Begin opnieuw.</string>
+    <string name="lock_saving">Opslaan…</string>
     <string name="lock_save_failed">De pincode kon niet worden opgeslagen. Probeer opnieuw.</string>
     <string name="lock_off_failed">De vergrendeling kon niet worden uitgezet en staat nog aan. Probeer het opnieuw.</string>
     <string name="lock_ok">OK</string>
@@ -431,8 +432,8 @@
     <string name="lock_try_again">Opnieuw proberen</string>
     <string name="lock_try_pin">Toch de pincode invoeren</string>
     <string name="account_unreadable">Je bewaarde Tapo-account kan nu niet geopend worden, bijvoorbeeld na een update van de telefoon. TapoCtrl blijft proberen. Blijft dit zo, voer het account dan opnieuw in.</string>
-    <string name="settings_file_unreadable">Kan nu niet: je instellingen kunnen niet gelezen worden. Open de app opnieuw om het nog eens te proberen of opnieuw te beginnen.</string>
-    <string name="settings_file_no_devices">Kan nu niet: je lijst met toestellen kan niet geopend worden. Open Toestellen om het opnieuw te proberen of leeg te beginnen.</string>
+    <string name="settings_file_unreadable">Kan nu niet: je instellingen zijn niet te lezen. Open de app opnieuw.</string>
+    <string name="settings_file_no_devices">Kan nu niet: je lijst met toestellen gaat niet open. Zie Toestellen.</string>
     <string name="settings_unreadable">Je instellingen kunnen niet gelezen worden</string>
     <string name="settings_unreadable_body">Het bestand met je instellingen is beschadigd of leeg. Er is niets gewijzigd. Zolang het niet gelezen kan worden, gelden de standaardinstellingen, met alles wat iets verbergt of beschermt ingeschakeld, en worden wijzigingen van instellingen niet bewaard.</string>
     <string name="settings_unreadable_try_again">Opnieuw proberen</string>

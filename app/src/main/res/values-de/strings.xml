@@ -8,7 +8,7 @@
     <string name="app_lock_footer">TapoCtrl spricht nur mit Geräten in deinem Heimnetz. Es kontaktiert nie TP-Link oder einen anderen Server und hat keine Analysen und kein Tracking.</string>
     <string name="lock_prompt_subtitle">Deine Geräte</string>
     <string name="lock_forgot_body">Die PIN kann nicht wiederhergestellt werden. TapoCtrl vergisst die Hashes deines Tapo-Kontos und deine Geräteliste, setzt seine Einstellungen zurück und schaltet die App-Sperre aus. Deine Steckdosen und Lampen selbst werden nicht verändert. Wenn dein Smartphone eine Displaysperre hat, bestätigst du zuerst damit.</string>
-    <string name="lock_erase_failed">Die App-Sperre ist noch an: Etwas konnte nicht gelöscht werden. Versuche es erneut oder lösche den Speicher von TapoCtrl in den Android-Einstellungen.</string>
+    <string name="lock_erase_failed">Die Sperre ist noch an: Nicht alles ist gelöscht. Versuche es erneut.</string>
     <string name="lock_reset_prompt_title">App-Sperre von TapoCtrl zurücksetzen</string>
     <string name="lock_reset_prompt_subtitle">Bestätige mit der Displaysperre deines Smartphones, dass du es bist</string>
     <string name="lock_reset_prompt_failed">Die Displaysperre konnte nicht angezeigt werden</string>
@@ -334,6 +334,7 @@
     <string name="lock_repeat_pin">Gib dieselbe PIN noch einmal ein</string>
     <string name="lock_pin_too_easy">Zu leicht zu erraten. Wähle eine weniger offensichtliche PIN.</string>
     <string name="lock_pin_mismatch">Die PINs stimmen nicht überein. Fang noch einmal an.</string>
+    <string name="lock_saving">Wird gespeichert…</string>
     <string name="lock_save_failed">PIN konnte nicht gespeichert werden. Versuche es noch einmal.</string>
     <string name="lock_off_failed">Die Sperre konnte nicht ausgeschaltet werden und ist noch an. Versuche es noch einmal.</string>
     <string name="lock_ok">OK</string>
@@ -465,8 +466,8 @@
     <string name="lock_try_again">Erneut versuchen</string>
     <string name="lock_try_pin">Trotzdem die PIN eingeben</string>
     <string name="account_unreadable">Dein gespeichertes Tapo-Konto kann gerade nicht geöffnet werden, zum Beispiel nach einem Telefon-Update. TapoCtrl versucht es weiter. Bleibt es dabei, gib das Konto erneut ein.</string>
-    <string name="settings_file_unreadable">Geht gerade nicht: Deine Einstellungen können nicht gelesen werden. Öffne die App erneut, um es noch einmal zu versuchen oder neu zu beginnen.</string>
-    <string name="settings_file_no_devices">Jetzt nicht möglich: Deine Geräteliste lässt sich nicht öffnen. Öffne Geräte, um es erneut zu versuchen oder leer zu beginnen.</string>
+    <string name="settings_file_unreadable">Geht nicht: Einstellungen sind nicht lesbar. Öffne die App erneut.</string>
+    <string name="settings_file_no_devices">Geht nicht: Die Geräteliste ist nicht lesbar. Siehe Geräte.</string>
     <string name="settings_unreadable">Deine Einstellungen können nicht gelesen werden</string>
     <string name="settings_unreadable_body">Die Datei mit deinen Einstellungen ist beschädigt oder leer. Es wurde nichts geändert. Solange sie nicht gelesen werden kann, gelten die Standardeinstellungen, wobei alles eingeschaltet ist, was etwas verbirgt oder schützt, und Änderungen an Einstellungen werden nicht gespeichert.</string>
     <string name="settings_unreadable_try_again">Erneut versuchen</string>

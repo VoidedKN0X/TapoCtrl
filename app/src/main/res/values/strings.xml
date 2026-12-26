@@ -6,7 +6,7 @@
     <string name="app_lock_footer">TapoCtrl only talks to devices on your home network. It never contacts TP-Link or any other server, and has no analytics or tracking.</string>
     <string name="lock_prompt_subtitle">Your devices</string>
     <string name="lock_forgot_body">The PIN can\'t be recovered. TapoCtrl will forget your Tapo account hashes and your device list, reset its settings and turn the app lock off. Your plugs and bulbs themselves aren\'t changed. If your phone has a screen lock, you\'ll confirm with it first.</string>
-    <string name="lock_erase_failed">The app lock is still on: something couldn\'t be deleted. Try again, or clear TapoCtrl\'s storage in Android\'s settings.</string>
+    <string name="lock_erase_failed">The app lock is still on: not everything could be deleted. Try again.</string>
     <string name="lock_reset_prompt_title">Reset TapoCtrl\'s app lock</string>
     <string name="lock_reset_prompt_subtitle">Use your phone\'s screen lock to confirm it\'s you</string>
     <string name="lock_reset_prompt_failed">Couldn\'t show the screen lock prompt</string>
@@ -391,8 +391,8 @@
     <string name="lock_try_again">Try again</string>
     <string name="lock_try_pin">Enter the PIN anyway</string>
     <string name="account_unreadable">Your saved Tapo account can\'t be opened right now, for example after a phone update. TapoCtrl keeps trying. If this stays, enter the account again.</string>
-    <string name="settings_file_unreadable">Not possible now: your settings can\'t be read. Open the app again to try again or start over.</string>
-    <string name="settings_file_no_devices">Not possible now: your device list can\'t be opened. Open Devices to try again or start empty.</string>
+    <string name="settings_file_unreadable">Not possible now: your settings can\'t be read. Open the app again.</string>
+    <string name="settings_file_no_devices">Not possible now: your device list can\'t be read. Look at Devices.</string>
     <string name="settings_unreadable">Your settings can\'t be read</string>
     <string name="settings_unreadable_body">The file with your settings is damaged or empty. Nothing was changed. Until it can be read, the standard settings count, with everything that hides or protects something turned on, and changes to settings aren\'t saved.</string>
     <string name="settings_unreadable_try_again">Try again</string>

@@ -4,6 +4,22 @@ What changed in each TapoCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.16.4 (2026-12-26)
+
+CHECKED_LINE
+
+### Changed
+- **Turning on fingerprint unlock asks for your PIN first.** That way nobody can add their own finger while the app happens to be open. If it is on already, nothing changes.
+
+### Fixed
+- The messages about settings or a device list that can't be read are short enough to be read whole.
+- Turning the lock off is refused when the app locks at that same moment.
+- Back and Cancel no longer leave a PIN page while your PIN is being checked or saved. The page says "Saving…" meanwhile.
+- The PIN keys no longer move when a longer message comes or goes.
+- With the phone on its side, the PIN keys are beside the title. Before, some or all of them were below the edge of the screen.
+- The message when "Forgot PIN?" couldn't delete everything is short enough to be read whole.
+- After a wrong PIN, some of the keys you had pressed lost their background.
+
 ## v0.16.3 (2026-12-25)
 
 Checked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones and a made-up account and devices, without internet and without a crash: updating from 0.16.2 with the app lock on, where the account and the devices stayed; forgetting the account, which was gone from the phone after that; turning the lock off and on again; damaged settings, which 0.16.2 silently replaced by the standard ones and this version says and keeps, with "Try again" and "Start over"; a damaged lock file, where the PIN still worked; a device list that can't be opened, where an export says why and writes nothing into the file; and "Forgot PIN?" to the end. **With test commands instead of taps:** saving the made-up account and devices, and damaging the key and files. **Known:** when an export isn't possible, the empty file that Android made stays; you can delete it. **Only read in the code:** what importing says then. **Only in automatic tests:** a full storage, a lock that can't be turned off or reset because nothing can be saved, and both lock files damaged. **Not tried:** a real plug or camera, and a real fingerprint.
