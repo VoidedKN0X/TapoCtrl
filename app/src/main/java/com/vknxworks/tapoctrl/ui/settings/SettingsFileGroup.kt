@@ -59,7 +59,7 @@ fun SettingsFileGroup(settings: AppSettings) {
             val ok = runCatching {
                 val text = SettingsFile.export(own, devices, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
                 withContext(Dispatchers.IO) {
-                    context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray()) } ?: throw IOException("no stream")
+                    com.vknxworks.tapoctrl.data.ChosenFile.write(context.contentResolver, uri) { it.write(text.toByteArray()) }
                 }
             }.isSuccess
             Toast.makeText(context, if (ok) R.string.settings_file_saved else R.string.settings_file_save_failed, Toast.LENGTH_LONG).show()

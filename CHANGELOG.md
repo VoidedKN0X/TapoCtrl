@@ -12,6 +12,7 @@ CHECKED_LINE
 - **Turning on fingerprint unlock asks for your PIN first.** That way nobody can add their own finger while the app happens to be open. If it is on already, nothing changes.
 
 ### Fixed
+- The energy graph is also saved when Android closes TapoCtrl while you choose the file. Before, that left an empty file. Found by reading the code.
 - **A refused account isn't sent again and again.** When a device didn't accept your account, TapoCtrl asked it again each time the device list came up, and a camera blocks sign-ins for a while after some wrong ones. Now it's left alone until you pull down to refresh, open the device, save the account again or start the app anew.
 - The messages about settings or a device list that can't be read are short enough to be read whole.
 - Turning the lock off is refused when the app locks at that same moment.

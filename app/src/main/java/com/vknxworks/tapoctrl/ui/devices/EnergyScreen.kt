@@ -1,5 +1,6 @@
 package com.vknxworks.tapoctrl.ui.devices
 
+import com.vknxworks.tapoctrl.data.ChosenFile
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -86,17 +87,17 @@ fun EnergyScreen(id: String) {
     var loading by remember { mutableStateOf(false) }
     var attempt by remember { mutableIntStateOf(0) }
     val scope = rememberCoroutineScope()
-    // Writes the graph that's shown to a file you choose; nothing is sent to the plug.
+    // The graph as text, kept: Android can end TapoCtrl behind its file page, and the plug may not answer a second time.
+    var csv by rememberSaveable { mutableStateOf<String?>(null) }
+    // Writes the graph that was shown to a file you choose; nothing is sent to the plug.
     val exportCsv = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
-        val shown = series
-        if (uri == null || shown == null) return@rememberLauncherForActivityResult
+        val text = csv
+        csv = null
+        if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
             val ok = withContext(Dispatchers.IO) {
-                runCatching {
-                    context.contentResolver.openOutputStream(uri, "wt")?.use {
-                        it.write(EnergyCsv.write(shown, settings.tariffPerKwh, settings.currency).toByteArray())
-                    } ?: error("no file")
-                }.isSuccess
+                if (text == null) ChosenFile.deleteIfEmpty(context.contentResolver, uri)
+                text != null && runCatching { ChosenFile.write(context.contentResolver, uri) { it.write(text.toByteArray()) } }.isSuccess
             }
             toast(context, context.getString(if (ok) R.string.energy_export_saved else R.string.energy_export_failed))
         }
@@ -121,7 +122,9 @@ fun EnergyScreen(id: String) {
                 Icons.Outlined.FileDownload,
                 stringResource(R.string.energy_export_csv),
                 onClick = {
-                    val r = series?.range ?: return@CtrlSquareButton
+                    val shown = series ?: return@CtrlSquareButton
+                    val r = shown.range
+                    csv = EnergyCsv.write(shown, settings.tariffPerKwh, settings.currency)
                     AppLock.expectReturn()
                     exportCsv.launch("tapoctrl-energy-${r.name.lowercase()}-${java.time.LocalDate.now()}.csv")
                 },
