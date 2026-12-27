@@ -117,7 +117,7 @@ configurations.configureEach {
 dependencies {
     constraints {
         // Media3 asks for an older Guava with a known flaw (GHSA-xxph-c9ww-hj94): the first release without it.
-        implementation("com.google.guava:guava:33.7.2-android")
+        implementation("com.google.guava:guava:33.8.0-android")
     }
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
