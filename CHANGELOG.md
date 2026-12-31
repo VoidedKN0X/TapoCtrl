@@ -12,6 +12,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 - With large text, titles get more lines instead of ending in dots.
 - **A question with a field stays above the keyboard.** With the keyboard open, its buttons were behind it, with large text and with the phone on its side.
 - While a list is open at the bottom of the screen, the letters of the status bar follow a change between light and dark.
+- **While you type on a page, the field stays above the keyboard.** Before, a field low on the page for your account or a new device was behind it, so you typed without seeing it.
 
 ## v0.16.4 (2026-12-27)
 

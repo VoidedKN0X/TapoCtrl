@@ -87,7 +87,7 @@ fun AccountScreen() {
 
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar(stringResource(R.string.account_title))
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().imePadding().padding(bottom = 24.dp)) {
+        Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) {
             if (saved) {
                 Group(footer = stringResource(if (keeps) R.string.account_saved_footer_password else R.string.account_saved_footer)) {
                     GroupRow(
