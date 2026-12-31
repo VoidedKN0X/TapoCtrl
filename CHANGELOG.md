@@ -6,6 +6,8 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.16.5 (2026-12-31)
 
+Checked before this release was published, with builds shrunk like the released one that could reach nothing but made-up data, and without a crash. **On a Samsung Galaxy S9:** updated from 0.16.4 with the app lock on, where a wrong PIN was refused and the right one opened the app; and the app lock turned off and on again, with a restart after each. **On an Android emulator:** "Forgot PIN?" in German, English, Dutch and French with the largest text, upright and on its side, to its last word; a question with a field and the keyboard open: the typed text stayed in sight with normal and with the largest text, upright and on its side, also when the phone was turned, and "Save" saved it; the fields for a device's address and for your account's password, upright and on its side: they stayed above the keyboard; all settings changed and still there after a new start; the settings file saved, and read into a new installation; and a made-up Tapo account saved. **Not tried:** a real Tapo device or account, and looking for devices in the network.
+
 ### Fixed
 - **With large text or the phone on its side, a question uses more of the screen and scrolls as a whole,** so that a long one can be read to its end. Buttons that don't fit beside each other stand under each other.
 - With large text, "Add" stands under the name of a device that was found instead of squeezing it.
