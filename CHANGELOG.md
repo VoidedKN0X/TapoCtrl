@@ -10,7 +10,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 - **With large text or the phone on its side, a question uses more of the screen and scrolls as a whole,** so that a long one can be read to its end. Buttons that don't fit beside each other stand under each other.
 - With large text, "Add" stands under the name of a device that was found instead of squeezing it.
 - With large text, titles get more lines instead of ending in dots.
-- **A question with a field stays above the keyboard.** With the keyboard open, its buttons were behind it, with large text and with the phone on its side.
+- **While you type in a question, the field stays in sight and the buttons come right after it.** Before, they were behind the keyboard, with large text and with the phone on its side.
 - While a list is open at the bottom of the screen, the letters of the status bar follow a change between light and dark.
 - **While you type on a page, the field stays above the keyboard.** Before, a field low on the page for your account or a new device was behind it, so you typed without seeing it.
 
