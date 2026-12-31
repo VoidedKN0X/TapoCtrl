@@ -267,7 +267,7 @@ fun AddDeviceScreen() {
                             if (camera) stringResource(R.string.found_camera) else if (f.legacy) stringResource(R.string.found_legacy) else null,
                         ).joinToString(" · "),
                         icon = if (camera) Icons.Outlined.Videocam else Icons.Outlined.Router,
-                        trailing = {
+                        wordButton = true, trailing = {
                             if (isSaved) {
                                 Icon(Icons.Outlined.Check, stringResource(R.string.added_short), tint = CtrlColors.AccentText)
                             } else {

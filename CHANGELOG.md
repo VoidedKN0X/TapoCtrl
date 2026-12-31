@@ -4,6 +4,15 @@ What changed in each TapoCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.16.5 (2026-12-31)
+
+### Fixed
+- **With large text or the phone on its side, a question uses more of the screen and scrolls as a whole,** so that a long one can be read to its end. Buttons that don't fit beside each other stand under each other.
+- With large text, "Add" stands under the name of a device that was found instead of squeezing it.
+- With large text, titles get more lines instead of ending in dots.
+- **A question with a field stays above the keyboard.** With the keyboard open, its buttons were behind it, with large text and with the phone on its side.
+- While a list is open at the bottom of the screen, the letters of the status bar follow a change between light and dark.
+
 ## v0.16.4 (2026-12-27)
 
 Checked before this release was published, with test builds shrunk like the released ones, made-up plugs on a computer, and without a crash. **On a Samsung Galaxy S9:** updating from 0.16.3 with the app lock on, where the PIN and the devices stayed and a wrong PIN was refused; a plug that didn't accept the account: with the list opened three times, 0.16.3 sent the account three more times and 0.16.4 not once, until the list was pulled down, the plug's page was opened, the account was saved again or TapoCtrl was started anew, each of which sent it once. **App lock:** off and on again, each with a restart; Cancel and Back tapped while it was being saved; the PIN page with the phone on its side, in Dutch and German with large text; "Forgot PIN?" to the end; turning on the fingerprint, which asked for the PIN first and stayed off after a wrong PIN and Back, with a stand-in for the finger. **With TapoCtrl ended by Android while the file page was open:** the settings were saved whole, also over an earlier, longer file; and when they couldn't be read, no new file was left and an earlier one stayed as it was. **Looks:** the pages in the light theme and with large and the largest text, and the first page in Dutch, German and French. **On an Android emulator:** the energy graph saved while Android had closed TapoCtrl, where 0.16.3 left an empty file and 0.16.4 wrote all of it. **Not tried:** a real plug, lamp or camera, a camera that blocks sign-ins, and a real finger.
